@@ -29,6 +29,11 @@ de 4 rodadas de ajuste. Tudo o que a cliente pediu naquelas rodadas já está aq
 | sem fundo branco/vazio (o papel branco foi recusado) | regras de escolha das cenas |
 | **paisagens bonitas** | céu azul, pôr do sol, mar, drone, lugares conhecidos; nada de céu cinza/nublado (o São Paulo cinza foi trocado pelo Rio) |
 
+| pedido da cliente no Reel 65 (áudio novo) | como esta skill já entrega |
+|---|---|
+| "fiscal" saiu "fical", "gente" saiu "gen" (o corte comeu som) | `ferramentas/conferir-som.py` depois do corte (obrigatório): acha "s" comido nas emendas e final cortado |
+| **trocar de imagem com mais frequência** (mais dinâmico) | cada cena dura **1,5–3,5 s**: divida a frase em pedaços (vírgula, "e", "que") e troque a cena a cada pedaço |
+
 Base técnica: a skill **`reel`** (motor de corte + motor VSL + `pixabay.py` + `mixar-sfx.py`). Esta skill só diz
 **como usá-la para a Resultax**. Leia antes, inteiros: `.claude/skills/reel/regras-da-casa.md` →
 `.claude/skills/reel/SKILL.md` (seções 1, 1b, 2, 4) → `exemplo/beats-reel65.js` (a régua de qualidade) →
@@ -51,6 +56,8 @@ exemplo/beats-reel65.js      o beats.js final do Reel 65 (v5), com a trilha de e
 exemplo/REEL65.md            roteiro, mapa, as 15 cenas (ids do Pixabay), fotos, fontes, lições de cada rodada
 exemplo/beats-reel61.js      Reel 61 (v2): título no gancho, glitch forte, tela cheia de gráficos (linha do tempo)
 exemplo/REEL61.md            roteiro, mapa, cenas e o que a cliente pediu na v2
+exemplo/beats-reel65b.js     Reel 65 com o áudio novo (v2): 24 cenas, trocas simples com punch, sopro só onde cabe
+ferramentas/conferir-som.py  depois do corte: acha "s" comido nas emendas e final de palavra cortado
 ```
 `S=.claude/skills/reel` · `F=.claude/skills/skill-internacional-fotos` (caminhos a partir da raiz do repositório).
 Chave do Pixabay: variável `PIXABAY_API_KEY` (já configurada no ambiente; **nunca** imprima o valor).
@@ -71,18 +78,25 @@ python3 $S/corte/scripts/1-tomadas.py bruto/bruto.mp4 corte && cat corte/tomadas
 python3 $S/corte/scripts/2-vicios.py corte && python3 $S/corte/scripts/3-corte.py bruto/bruto.mp4 corte
 python3 $S/corte/scripts/4-conferir.py corte --prompt "Resultax Internacional, Receita Federal, saída fiscal" && cat corte/conferencia.txt
 ```
+**Depois do corte, sempre:** `python3 $F/ferramentas/conferir-som.py bruto/<audio>.mp3` → "som do corte OK". A transcrição
+NÃO pega letra comida (ela "ouve" a palavra inteira); esta conferência compara os chiados de "s" do original com o
+corte e olha o fim. Acusou? Ponha o intervalo sugerido em `corte/ajustes.json` → `"force": [[ini, fim]]` e corte de novo
+(no 65: `[[16.2, 16.8], [69.4, 70.19]]` — o fim protegido até o último milissegundo do áudio).
 Critério: texto do corte idêntico à fala, **nenhuma palavra comida** (no 65, "o imposto" sumia no fim de um trecho:
 proteja com `force`/`raw` e corte de novo), nenhuma pausa > 0,25 s. Ritmo do 65: 66,5 s → 57,6 s.
 
 ### 2 · Cenas (a "câmera") — Pixabay pela API
-1. Divida o corte em **uma cena por frase/ideia**, 1,5–7 s cada (o 65 teve 15 cenas em 57,6 s). Liste
+1. Divida o corte em cenas de **1,5–3,5 s** (a cliente pediu mais dinâmico: o 65 novo teve 24 cenas em 64 s). Frase
+   longa vira 2–3 cenas, cortadas em vírgula, "e", "que", "no caso…". A tela cheia de gráficos pode ser mais longa
+   (muda a cada 2 s por dentro). Liste
    `tempo · fala · cena` e marque quais trechos serão **FULL** (cena + legenda + lettering) e quais **SPLIT**
    (painel/gráfico em cima). Alterne; cada troca FULL↔SPLIT cai **num corte de cena**.
 2. Busque cada cena **em português** (a API devolve as tags em PT; termos em inglês trouxeram lixo no 65) e olhe a folha:
    ```bash
    python3 $S/ferramentas/pixabay.py buscar "avião decolando" --tipo video --n 9 --folha qa/busca/c01.jpg
    ```
-   Rode as buscas em paralelo (`&` + `wait`) e **olhe as folhas** (Read) antes de escolher.
+   Rode as buscas em paralelo (`&` + `wait`) e **olhe as folhas** (Read) antes de escolher. Downloads: no máximo ~6 de
+   cada vez (vídeo 4K estoura a memória com 20+ em paralelo).
    **Antes de escolher, marque os repetidos:** `python3 $F/ferramentas/midias.py filtrar qa/busca/*.txt` — evite todo
    id com ⛔ (vale vídeo e foto). Só veio repetido? Mude os termos (sinônimo, outro ângulo, outra cidade) e busque de
    novo. **Repetir é permitido só em último caso** (nenhuma opção boa depois de 2–3 buscas diferentes) ou quando a
@@ -154,7 +168,10 @@ document.querySelectorAll('#vsl audio[src^="assets/sfx/"]').forEach((a) => a.rem
 const ANTES = { sobe: 0.26, desce: 0.15, curto: 0.12 };    // o pico do sopro cai no corte
 [["glitch-forte", <1º corte depois do gancho>], ["curto"|"sobe"|"desce", <cada corte de cena>], …].forEach(…);
 ```
-- **Toda troca de cena** tem sopro: `sopro-sobe` (FULL→SPLIT), `sopro-desce` (SPLIT→FULL), `sopro-curto` (corte simples).
+- **Troca de layout** tem sopro: `sopro-sobe` (FULL→SPLIT), `sopro-desce` (SPLIT→FULL). **Troca simples** (mesmo layout,
+  só muda a cena) tem `sopro-curto` só se não houver outro efeito a menos de 0,45 s — com cenas de 2–3 s, som em todo
+  corte vira barulho. Padrão pronto no fim do `exemplo/beats-reel65b.js` (`EV`, `CORTES`), mais `K.punch` alternado
+  (1,04–1,1) nas trocas simples em tela cheia.
 - Um som **por tipo de acontecimento**: `check` (feito/organiza ✓), `moeda` (dinheiro entrando), `erro`
   (NÃO/negativo), `ding` (número grande), `pop1→pop2→pop3` (cards e passos em degrau), `carimbo` (`K.stamp`),
   `alerta` (pendência/risco), `impacto` (flash, "pior", "multa"), `tictac` (prazo/tempo), `brilho` (logo), `click` (botão).
@@ -200,6 +217,7 @@ legenda, fontes dos fatos e o que vale conferir antes de publicar. Depois da apr
 - Cada ajuste pedido vira `vN+1` completo e verificado; versões anteriores ficam em `render/`.
 - Ajuste só de som ou música? Não precisa renderizar de novo a imagem: refaça `sons.mjs` → `mixar-sfx.py` →
   `mixar-trilha.py` → `audio-final`.
+- Corte conferido pelo som (`conferir-som.py`), não só pela transcrição. Cenas de 1,5–3,5 s.
 - Não repita mídia de outro reel (`midias.py`), só em último caso. Gancho sempre colorido e com título. Paisagem sempre bonita.
 - Sem música por padrão (a cliente põe no Instagram).
 - Lição nova numa rodada (pedido da cliente que se repetiria)? Acrescente à tabela do topo e ao `exemplo/REEL65.md`
