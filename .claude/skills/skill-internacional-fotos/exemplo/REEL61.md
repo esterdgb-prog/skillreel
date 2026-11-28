@@ -31,7 +31,7 @@ link da Bio e fale com a Resultax Internacional.
 | 43,0–47,3 | "durante o período em que você ainda era considerado residente fiscal no Brasil" | FULL · praia e prédios do Rio, céu azul (c10 336132) | pílula "Deveriam ter sido informados" · lettering "ainda era / residente fiscal" | sopro-desce · ding |
 | 47,3–52,0 | "Então, atenção: tá legal lá fora não significa tá regular aqui" | SPLIT · homem pensativo (c11 137264) | flash · "Legal não é regular" · ✓ Legal lá fora / ✕ Regular aqui · carimbo "NÃO É A MESMA COISA" | sopro-sobe · impacto · check · erro · carimbo |
 | 52,0–55,2 | "Mora no exterior e ainda não regularizou sua saída fiscal?" | FULL · homem no home office ao telefone (c12 86866) | pílula "Mora no exterior?" · lettering "saída / fiscal?" | sopro-desce · pop2 |
-| 55,2–58,3 | "Clique no link da Bio e fale com a Resultax Internacional" | FULL · mãos com celular vermelho (c13 204527) | logo com degradê no topo · botão "LINK NA BIO" | sopro-curto · brilho · click |
+| 55,2–58,3 | "Clique no link da Bio e fale com a Resultax Internacional" | FULL · celular na mão (c13 3180, --pos 0.6; repete o Reel 65 a pedido da cliente) | logo com degradê no topo · botão "LINK NA BIO" | sopro-curto · brilho · click |
 
 `assets/montagem.json` → `"cortes": [0, 1.61, 7.08, 12.02, 14.58, 20.8, 26.7, 34.28, 39.32, 42.99, 47.26, 51.98, 55.18, "fim"]`
 
@@ -50,3 +50,7 @@ Sem número nem regra na tela além do que a fala diz: nada a checar em fonte of
 - *"Não gostei da imagem de papel branco (verificar e cumprir)"* → virou tela cheia de motion graphics.
 - *"Não repetir mídias"* → c03, c08 e c13 repetiam o Reel 65 (293084, 87146, 3180): trocados. Nasceu o `midias.py`.
 - *"Paisagens mais bonitas"* → São Paulo cinza (25911) → Rio com céu azul (336132).
+
+## v3
+- Última cena volta para o celular de antes (3180), a pedido da cliente — repete o Reel 65, permitido.
+- Música composta removida: a cliente põe a música pelo Instagram (conta de criador). Entrega só com voz + efeitos.

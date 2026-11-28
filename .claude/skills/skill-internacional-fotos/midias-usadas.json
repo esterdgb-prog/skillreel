@@ -1,5 +1,5 @@
 {
- "_leia": "Mídias do Pixabay (ids de vídeo e foto) já usadas nos reels da Resultax. Não repita nenhuma num vídeo novo. Atualize com ferramentas/midias.py registrar.",
+ "_leia": "Mídias do Pixabay (ids de vídeo e foto) já usadas nos reels da Resultax. Evite repetir num vídeo novo; repetir só em último caso ou a pedido da cliente. Atualize com ferramentas/midias.py registrar.",
  "reel-65": [
   "3180",
   "25911",
@@ -24,6 +24,7 @@
  ],
  "reel-61": [
   "2340",
+  "3180",
   "30870",
   "69523",
   "86866",
@@ -33,7 +34,6 @@
   "140351",
   "148596",
   "198890",
-  "204527",
   "253998",
   "270049",
   "336132",

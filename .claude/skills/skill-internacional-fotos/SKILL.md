@@ -1,6 +1,6 @@
 ---
 name: skill-internacional-fotos
-description: Faz um REEL da Resultax Internacional (contabilidade/tributação para brasileiros que moram no exterior) a partir SÓ DO ÁUDIO da narração, sem rosto, no padrão aprovado dos Reels 65 e 61 (título no gancho, música de fundo de alerta, mídias que nunca se repetem entre vídeos) — a "câmera" é uma montagem de cenas e fotos do Pixabay (buscadas pela API, PIXABAY_API_KEY) trocando a cada frase, por cima entram as peças de interface animadas do motor VSL na pele PRETA E DOURADA da logo, legenda centralizada, logo oficial sem fundo, trilha de efeitos sonoros variados e balanceados para celular (sopros nas trocas, carimbo audível, check, moeda, sino…) mixada e medida no arquivo, −14 LUFS. Use SEMPRE que pedirem "skill internacional fotos", "reel da Resultax", "vídeo da Resultax Internacional", "faz o reel desse áudio", "reel 61/62/…" com áudio de locução da Resultax, ou mandarem uma narração sobre saída fiscal, imposto no Brasil para quem mora fora, aluguel, Receita Federal, residência fiscal — mesmo sem citar a skill. NÃO é para vídeo com a pessoa falando na câmera (isso é a skill `reel`) nem para o estilo ilustrado/colorido com mapas e personagem (isso é a `skill-internacional`). Na dúvida entre as duas, pergunte qual estilo: fotos (preto e dourado) ou ilustrado colorido.
+description: Faz um REEL da Resultax Internacional (contabilidade/tributação para brasileiros que moram no exterior) a partir SÓ DO ÁUDIO da narração, sem rosto, no padrão aprovado dos Reels 65 e 61 (título no gancho colorido, mídias que não se repetem entre vídeos, entregue sem música) — a "câmera" é uma montagem de cenas e fotos do Pixabay (buscadas pela API, PIXABAY_API_KEY) trocando a cada frase, por cima entram as peças de interface animadas do motor VSL na pele PRETA E DOURADA da logo, legenda centralizada, logo oficial sem fundo, trilha de efeitos sonoros variados e balanceados para celular (sopros nas trocas, carimbo audível, check, moeda, sino…) mixada e medida no arquivo, −14 LUFS. Use SEMPRE que pedirem "skill internacional fotos", "reel da Resultax", "vídeo da Resultax Internacional", "faz o reel desse áudio", "reel 61/62/…" com áudio de locução da Resultax, ou mandarem uma narração sobre saída fiscal, imposto no Brasil para quem mora fora, aluguel, Receita Federal, residência fiscal — mesmo sem citar a skill. NÃO é para vídeo com a pessoa falando na câmera (isso é a skill `reel`) nem para o estilo ilustrado/colorido com mapas e personagem (isso é a `skill-internacional`). Na dúvida entre as duas, pergunte qual estilo: fotos (preto e dourado) ou ilustrado colorido.
 ---
 
 # skill-internacional-fotos · reel da Resultax só com a narração
@@ -23,8 +23,8 @@ de 4 rodadas de ajuste. Tudo o que a cliente pediu naquelas rodadas já está aq
 | **título no gancho** em caixa alta, logo no começo | `tituloGancho()` do `exemplo/beats-reel61.js`, no alto, 3 linhas, termo-chave em dourado (ela manda o texto; se não mandar, proponha um e avise) |
 | **nada de preto e branco no gancho** | **não use `K.camcorder`** (ele dessatura a imagem): o gancho é colorido |
 | **glitch** audível na 1ª transição depois do gancho | `K.glitch` + o som `glitch-forte` (0,42 s, calibrado) nesse corte |
-| **música de fundo** de alerta, com cuidado na altura | `ferramentas/trilha-alerta.py` (original, ré menor, tique de relógio) + `mixar-trilha.py` (20 LU abaixo da voz, ducking) |
-| **não repetir mídias** entre vídeos | `midias-usadas.json` + `ferramentas/midias.py` (filtrar, checar, registrar) |
+| música de fundo (v2: a composta não agradou) | **entregar SEM música**: a cliente põe a música pelo Instagram (conta de criador). Só misture música se ela mandar o mp3 (`mixar-trilha.py`) |
+| **não repetir mídias** entre vídeos (repetir só em último caso) | `midias-usadas.json` + `ferramentas/midias.py` (filtrar, checar, registrar) |
 | nem tudo é tela dividida com imagem embaixo | 1–2 trechos por vídeo em **tela cheia de motion graphics** (`telaGrafica()` do exemplo) |
 | sem fundo branco/vazio (o papel branco foi recusado) | regras de escolha das cenas |
 | **paisagens bonitas** | céu azul, pôr do sol, mar, drone, lugares conhecidos; nada de céu cinza/nublado (o São Paulo cinza foi trocado pelo Rio) |
@@ -83,8 +83,10 @@ proteja com `force`/`raw` e corte de novo), nenhuma pausa > 0,25 s. Ritmo do 65:
    python3 $S/ferramentas/pixabay.py buscar "avião decolando" --tipo video --n 9 --folha qa/busca/c01.jpg
    ```
    Rode as buscas em paralelo (`&` + `wait`) e **olhe as folhas** (Read) antes de escolher.
-   **Antes de escolher, marque os repetidos:** `python3 $F/ferramentas/midias.py filtrar qa/busca/*.txt` — nenhum id
-   com ⛔ entra (vale vídeo e foto). Só veio repetido? Mude os termos (sinônimo, outro ângulo, outra cidade).
+   **Antes de escolher, marque os repetidos:** `python3 $F/ferramentas/midias.py filtrar qa/busca/*.txt` — evite todo
+   id com ⛔ (vale vídeo e foto). Só veio repetido? Mude os termos (sinônimo, outro ângulo, outra cidade) e busque de
+   novo. **Repetir é permitido só em último caso** (nenhuma opção boa depois de 2–3 buscas diferentes) ou quando a
+   cliente pedir: avise na entrega qual cena repetiu e de qual reel (no 61, o celular do CTA, 3180, ficou a pedido dela).
 3. **Escolha para o público:** brasileiro adulto (35–60), profissional, com imóvel/conta/empresa no Brasil e vida
    no exterior. Prefira: aeroporto, avião, malas, prédios e cidades (São Paulo, cidade europeia/americana), chaves,
    escritório, documentos, contrato, calculadora, celular com app de banco, homem/mulher maduros de roupa social,
@@ -104,7 +106,8 @@ proteja com `force`/`raw` e corte de novo), nenhuma pausa > 0,25 s. Ritmo do 65:
    `baixar <id> --tipo foto --nome <slug> --projeto .` → `assets/img/px-<id>-<slug>.jpg`.
 6. `assets/montagem.json` = `{"cortes": [0, t1, …, "fim"]}` e
    `python3 $F/ferramentas/montar-camera.py` → `corte/clean-916.mp4`.
-7. `python3 $F/ferramentas/midias.py checar .` → "nenhuma mídia repetida" (senão, troque antes de seguir).
+7. `python3 $F/ferramentas/midias.py checar .` → "nenhuma mídia repetida". Se houver, troque, a não ser que seja o
+   último caso ou pedido da cliente (aí avise na entrega).
 
 ### 3 · Motor VSL
 ```bash
@@ -159,15 +162,12 @@ const ANTES = { sobe: 0.26, desce: 0.15, curto: 0.12 };    // o pico do sopro ca
   SPLIT para o sopro (entra com `sobe`, sai com `sobe`/`desce` conforme o próximo layout).
 - Densidade ≈ 0,5 efeito/s (o 65: 31 efeitos em 57,6 s), nenhum par a menos de 0,35 s.
 
-### 5b · Música de fundo (obrigatória desde o Reel 61)
-```bash
-python3 $F/ferramentas/trilha-alerta.py <duração do corte> ../assets/musica/trilha-alerta.wav --drop <1º corte> --cta <início do CTA>
-```
-Música original de alerta (a API do Pixabay não entrega áudio): ré menor, 100 bpm, pad escuro, pulso de baixo, tique
-de relógio e motivo de semitom; entra cheia no glitch e resolve em maior no CTA. Volume: **20 LU abaixo da voz** com
-ducking (abaixa mais ~5 dB enquanto há fala) — nunca menos de 16 LU. A cliente pediu cuidado com a altura: se
-pedirem mais baixa, `--abaixo 23`; mais presente, `--abaixo 18`. Outro clima pedido (calmo, positivo)? escreva outra
-função no mesmo molde e guarde em `ferramentas/`.
+### 5b · Música de fundo — NÃO por padrão
+A cliente coloca a música pelo próprio Instagram (conta de criador de conteúdo) na hora de publicar: **entregue o
+reel sem música**, só voz + efeitos. A trilha composta (`trilha-alerta.py`) foi testada no Reel 61 e **não agradou**:
+não use, a não ser que ela peça. Se ela mandar um mp3 (Pixabay Music, Biblioteca do YouTube…), misture com
+`mixar-trilha.py` (18 LU abaixo da voz nas pausas, medido acima de 400 Hz, +5 dB de ducking na fala) entre o
+`mixar-sfx.py` e o `audio-final`. Música de artista baixada da internet, nunca.
 
 ### 6 · Render, mixagem, medição, entrega (`S/SKILL.md` seção 4)
 ```bash
@@ -178,8 +178,7 @@ npx hyperframes render -q high -o ../render/_reel-bruto.mp4   # ~20 min, em segu
 node montar.mjs --so-camera && npx hyperframes render -q high -o ../render/_camera-so.mp4 && node montar.mjs
 node ferramentas/sons.mjs
 python3 ferramentas/mixar-sfx.py ../render/_reel-bruto.mp4 ../sons.json ../render/_reel-sfx.mp4   # SEM ISTO NÃO HÁ EFEITO
-python3 ../../$F/ferramentas/mixar-trilha.py ../render/_reel-sfx.mp4 ../render/_reel-bruto.mp4 ../assets/musica/trilha-alerta.wav ../render/_reel-trilha.mp4
-bash ferramentas/audio-final-vsl.sh ../render/_reel-trilha.mp4 ../render/reel-v1.mp4
+bash ferramentas/audio-final-vsl.sh ../render/_reel-sfx.mp4 ../render/reel-v1.mp4   # (com mp3 da cliente: mixar-trilha.py antes)
 bash ferramentas/folha.sh ../render/reel-v1.mp4 ../qa/folha-final.png
 python3 ../../.claude/skills/reel/ferramentas/verificar.py .. --video render/reel-v1.mp4 --sfx ../sons.json --camera ../render/_camera-so.mp4
 ```
@@ -201,6 +200,7 @@ legenda, fontes dos fatos e o que vale conferir antes de publicar. Depois da apr
 - Cada ajuste pedido vira `vN+1` completo e verificado; versões anteriores ficam em `render/`.
 - Ajuste só de som ou música? Não precisa renderizar de novo a imagem: refaça `sons.mjs` → `mixar-sfx.py` →
   `mixar-trilha.py` → `audio-final`.
-- Nunca repita mídia de outro reel (`midias.py`). Gancho sempre colorido e com título. Paisagem sempre bonita.
+- Não repita mídia de outro reel (`midias.py`), só em último caso. Gancho sempre colorido e com título. Paisagem sempre bonita.
+- Sem música por padrão (a cliente põe no Instagram).
 - Lição nova numa rodada (pedido da cliente que se repetiria)? Acrescente à tabela do topo e ao `exemplo/REEL65.md`
   (ou crie `exemplo/REEL<NN>.md`) e faça commit da skill no branch da sessão.
