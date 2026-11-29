@@ -13,4 +13,9 @@ músculo pintado, traços nas articulações, setas, zoom, print do perfil viran
 5. Concatena + `loudnorm` (−16 LUFS, sem música — a música entra no Instagram).
 
 `lib.py` aponta para a pasta de trabalho (`S`) com `raw/`, `sdr/`, `det/`, `models/`; ajuste se rodar em outra máquina.
-Brutos (Drive): IMG_4822 (lateral + cena do peito), 4824 (costas), 4827 (close braço), 4831 (3/4), 4832 (frente), 4833 (apontando), IMG_4849 (print).
+Brutos (Drive): IMG_4822 (lateral), IMG_4828 (cena 4, peito — v2), 4824 (costas), 4827 (close braço), 4831 (3/4), 4832 (frente), 4833 (apontando), IMG_4849 (print).
+
+## v2
+- Cena 4 trocada para IMG_4828 (estufa o peito): peito vermelho → amarelo → verde + seta curva no ombro indo pra trás.
+- Penúltima cena (frente, IMG_4832) sem pintura.
+- Sem áudio (efeitos removidos; a música entra no Instagram).

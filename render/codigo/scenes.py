@@ -278,17 +278,17 @@ class S3Arm(Scene):
 
 # ---------------------------------------------------------------- 4. chest punch-in: slumped -> chest up, shoulders back
 class S4Chest(Scene):
-    src = "IMG_4822"; t_in = 4.95; dur = 2.1
-    T = (0.55, 0.75, 0.95)
+    src = "IMG_4828"; t_in = 0.0; dur = 2.3
+    T = (0.90, 1.10, 1.35)
     mode = "chest"  # or "shoulder"
 
     def __init__(self):
         super().__init__()
-        self.smooth_center(lambda f: self.mid(f, L_SH, R_SH) * 0.6 + self.torso(f)[1] * 0.4, 12)
+        self.smooth_center(lambda f: self.mid(f, L_SH, R_SH) * 0.7 + self.torso(f)[1] * 0.3, 14)
 
     def cam(self, t, f):
         cx, cy = self.cc(f)
-        return crop_affine(cx - 40, cy - 10, lerp(1.62, 1.72, ease(t / self.dur)))
+        return crop_affine(cx, cy, lerp(1.0, 1.08, ease(t / self.dur)))
 
     def region(self, f, fr):
         c = self.c
@@ -309,12 +309,12 @@ class S4Chest(Scene):
     def overlay(self, t, f, out, M):
         c = self.c
         ls, rs = c.P(f, L_SH), c.P(f, R_SH)
-        # shoulder nearest to the camera side he faces (left in image)
-        s = ls if ls[0] < rs[0] else rs
+        # he faces camera-left: the arrow rides over the far (camera-right) shoulder, front -> back
+        s = rs if rs[0] > ls[0] else ls
         p = tp(M, s)
-        a = ease_out((t - 0.30) / 0.40)
-        alpha = 1 - ease((t - 1.6) / 0.3)
-        path = bezier(p + [-170, 40], p + [-40, -260], p + [190, -90])
+        a = ease_out((t - 0.55) / 0.45)
+        alpha = 1 - ease((t - 1.95) / 0.3)
+        path = bezier(p + [-210, 50], p + [-60, -250], p + [130, -110])
         return arrow(out, path, a, thick=14, head=40, alpha=alpha)
 
 
@@ -368,11 +368,7 @@ class S6Chest(Scene):
         return crop_affine(cx, cy - 60, lerp(1.05, 1.12, t / self.dur))
 
     def paint(self, t, f, fr):
-        c = self.c
-        pm = c.person_mask(f, fr)
-        m = pec_mask(self, f, pm, 1.0)
-        k = 0.85 + 0.1 * np.sin(t * 2 * np.pi * 1.2)
-        return paint(fr, m, GRN, alpha=k)
+        return fr  # v2: this scene is shown clean, without paint
 
 
 # ---------------------------------------------------------------- 7. pointing down + profile print page-flip
