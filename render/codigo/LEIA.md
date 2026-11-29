@@ -19,3 +19,7 @@ Brutos (Drive): IMG_4822 (lateral), IMG_4828 (cena 4, peito — v2), 4824 (costa
 - Cena 4 trocada para IMG_4828 (estufa o peito): peito vermelho → amarelo → verde + seta curva no ombro indo pra trás.
 - Penúltima cena (frente, IMG_4832) sem pintura.
 - Sem áudio (efeitos removidos; a música entra no Instagram).
+
+## v3
+- Cena 4: peito recentralizado. Em vista 3/4 o meio entre os ombros fica fora do esterno; o centro do peito agora é
+  puxado em direção à boca ao longo do eixo dos ombros (`STERNUM_K`), e o peitoral do lado da câmera não estica até a manga.

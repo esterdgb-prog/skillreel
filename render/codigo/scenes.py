@@ -68,6 +68,9 @@ PEC = np.array([(0.05, 0.06), (0.35, 0.03), (0.70, 0.04), (0.95, 0.10), (1.00, 0
                 (0.88, 0.31), (0.62, 0.37), (0.30, 0.37), (0.06, 0.32)])
 
 
+STERNUM_K = 0.55
+
+
 def chaikin(pts, it=3):
     for _ in range(it):
         q = 0.75 * pts + 0.25 * np.roll(pts, -1, 0)
@@ -82,10 +85,16 @@ def pec_mask(sc, f, pm, scale=1.0):
     ls, rs = c.P(f, L_SH), c.P(f, R_SH)
     sm, hm, tl = sc.torso(f)
     down = (hm - sm) / (tl + 1e-6)
+    # sternum: in a 3/4 view the shoulder midpoint lies off the real chest centre, so pull it along the
+    # shoulder axis toward the mouth (no effect when facing the camera, where mouth ~ shoulder midpoint)
+    axis = (rs - ls) / (np.linalg.norm(rs - ls) + 1e-6)
+    mouth = (c.P(f, 9) + c.P(f, 10)) / 2
+    st = sm + axis * np.dot(mouth - sm, axis) * STERNUM_K
     m = np.zeros((H, W), np.uint8)
-    for s in (ls, rs):
-        u = (s - sm) * 1.12
-        poly = np.array([sm + u * x * scale + down * tl * (y * 0.80 * scale - 0.01) for x, y in PEC])
+    lens = [np.linalg.norm(ls - st), np.linalg.norm(rs - st)]
+    for s, ln in zip((ls, rs), lens):
+        u = (s - st) * 1.12 * (min(lens) / max(ln, 1e-6)) ** 0.25  # near-side pec doesn't stretch into the sleeve
+        poly = np.array([st + u * x * scale + down * tl * (y * 0.80 * scale - 0.01) for x, y in PEC])
         poly = chaikin(poly)
         cv2.fillPoly(m, [np.round(poly * 4).astype(np.int32)], 255, cv2.LINE_AA, shift=2)
     m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 5)
