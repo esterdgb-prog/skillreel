@@ -1,0 +1,16 @@
+# Reel "músculo pintado" — código da edição v1
+
+Motor usado para gerar `render/reel-v1.mp4` (estilo: vermelho = errado → amarelo → verde = certo,
+músculo pintado, traços nas articulações, setas, zoom, print do perfil virando como página no final).
+
+## Pipeline
+1. Brutos do iPhone (HDR HLG) → SDR 1080x1920:
+   `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,eq=saturation=0.88:gamma=1.04`
+2. `detect.py <clip.mp4> <out.npz>` — MediaPipe Pose (heavy, com máscara) + selfie_multiclass (pele/roupa).
+3. `scenes.py` — lista de cortes (clipe, entrada, duração) e a animação de cada cena.
+   `preview.py <Cena> t1 t2 ...` gera quadros de teste; `render_scene.py <i>` renderiza a cena i.
+4. `sfx.py` — efeitos sintetizados (whoosh nos cortes, plim no verde, página no print).
+5. Concatena + `loudnorm` (−16 LUFS, sem música — a música entra no Instagram).
+
+`lib.py` aponta para a pasta de trabalho (`S`) com `raw/`, `sdr/`, `det/`, `models/`; ajuste se rodar em outra máquina.
+Brutos (Drive): IMG_4822 (lateral + cena do peito), 4824 (costas), 4827 (close braço), 4831 (3/4), 4832 (frente), 4833 (apontando), IMG_4849 (print).
