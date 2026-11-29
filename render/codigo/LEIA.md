@@ -23,3 +23,8 @@ Brutos (Drive): IMG_4822 (lateral), IMG_4828 (cena 4, peito — v2), 4824 (costa
 ## v3
 - Cena 4: peito recentralizado. Em vista 3/4 o meio entre os ombros fica fora do esterno; o centro do peito agora é
   puxado em direção à boca ao longo do eixo dos ombros (`STERNUM_K`), e o peitoral do lado da câmera não estica até a manga.
+
+## v4
+- Cena 4: peito pintado como faixa inteira ("top faixa"). Laterais lidas do contorno real do tronco logo abaixo das
+  axilas (linhas de 0,44–0,60 do tronco) e prolongadas para cima; altura de 0,10 a 0,42 do tronco abaixo da linha
+  dos ombros, inclinada com os ombros; parâmetros suavizados no tempo. (O recorte pelo braço foi testado e descartado.)
