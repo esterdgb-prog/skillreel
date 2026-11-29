@@ -28,3 +28,8 @@ Brutos (Drive): IMG_4822 (lateral), IMG_4828 (cena 4, peito — v2), 4824 (costa
 - Cena 4: peito pintado como faixa inteira ("top faixa"). Laterais lidas do contorno real do tronco logo abaixo das
   axilas (linhas de 0,44–0,60 do tronco) e prolongadas para cima; altura de 0,10 a 0,42 do tronco abaixo da linha
   dos ombros, inclinada com os ombros; parâmetros suavizados no tempo. (O recorte pelo braço foi testado e descartado.)
+
+## v5
+- Cena 4: volta aos dois peitorais, agora desenhados à mão no quadro 54 (`pecs_key.py`, referência: gola, logo "L",
+  listra estampada) e levados quadro a quadro por rastreamento do tecido (`track_pecs.py`: Lucas-Kanade com checagem
+  ida-e-volta + uma homografia por peitoral com RANSAC). Saída em det/IMG_4828_pecs.npz, lida pela cena 4.

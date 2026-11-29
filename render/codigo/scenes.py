@@ -299,66 +299,17 @@ class S4Chest(Scene):
         cx, cy = self.cc(f)
         return crop_affine(cx, cy, lerp(1.0, 1.08, ease(t / self.dur)))
 
-    # ---- v4: chest painted as a full band ("top faixa") from one side of the torso to the other ----
-    BAND_TOP, BAND_BOT = 0.10, 0.42   # in torso lengths below the shoulder line
-    MEAS = (0.44, 0.60)               # rows (torso lengths below shoulders) used to read the torso's side edges
-
-    def band_params(self, f):
-        c = self.c
-        fi = int(np.clip(round(f), 0, c.n - 1))
-        pm = c.pm[fi] > 128
-        h, w = pm.shape; sx = W / w
-        ls, rs = c.P(f, L_SH) / sx, c.P(f, R_SH) / sx
-        sm, hm = (ls + rs) / 2, (c.P(f, L_HIP) + c.P(f, R_HIP)) / 2 / sx
-        tl = np.linalg.norm(hm - sm)
-        ctr_x = lambda y: sm[0] + (hm[0] - sm[0]) * (y - sm[1]) / max(hm[1] - sm[1], 1e-6)
-        ys, xl, xr = [], [], []
-        for y in np.linspace(sm[1] + self.MEAS[0] * tl, sm[1] + self.MEAS[1] * tl, 14):
-            yi = int(np.clip(y, 0, h - 1)); row = pm[yi]
-            cx = int(np.clip(ctr_x(y), 0, w - 1))
-            if not row[cx]:
-                continue
-            l = cx
-            while l > 0 and row[l - 1]: l -= 1
-            r = cx
-            while r < w - 1 and row[r + 1]: r += 1
-            ys.append(y); xl.append(l); xr.append(r)
-        ys, xl, xr = map(np.array, (ys, xl, xr))
-        al = np.polyfit(ys, xl, 1) if len(ys) > 3 else np.array([0, np.median(xl)])
-        ar = np.polyfit(ys, xr, 1) if len(ys) > 3 else np.array([0, np.median(xr)])
-        ang = np.arctan2(rs[1] - ls[1], rs[0] - ls[0])
-        if abs(ang) > np.pi / 2:
-            ang = ang - np.sign(ang) * np.pi
-        ang = float(np.clip(ang, -np.radians(12), np.radians(12)))
-        slope = np.tan(ang)
-        y_top = sm[1] + self.BAND_TOP * tl; y_bot = sm[1] + self.BAND_BOT * tl
-        flare = 0.015 * (np.polyval(ar, y_top) - np.polyval(al, y_top))
-        pts = []
-        for yc, side in ((y_top, "l"), (y_top, "r"), (y_bot, "r"), (y_bot, "l")):
-            a = al if side == "l" else ar
-            x = np.polyval(a, yc) + (-flare if side == "l" else flare)
-            y = yc + (x - sm[0]) * slope
-            pts += [x * sx, y * sx]
-        return np.array(pts)
-
-    def bp(self, f):
-        if not hasattr(self, "_bp"):
-            f0 = int(self.fidx(0)); f1 = int(self.fidx(self.dur)) + 2
-            arr = np.array([self.band_params(g) for g in range(f0, f1)])
-            self._bp = (f0, gaussian_filter1d(arr, 1.5, axis=0, mode="nearest"))
-        f0, arr = self._bp
-        return arr[int(np.clip(round(f) - f0, 0, len(arr) - 1))].reshape(4, 2)
-
+    # ---- v5: hand-drawn pec outlines (keyframe 54) carried frame by frame by shirt-feature tracking (track_pecs.py) ----
     def region(self, f, fr):
-        c = self.c
-        pm = c.person_mask(f, fr)
-        q = self.bp(f)
+        if not hasattr(self, "_pecs"):
+            d = np.load(f"{S}/det/IMG_4828_pecs.npz")
+            self._pecs = (d["far"], d["near"])
+        i = int(np.clip(round(f), 0, len(self._pecs[0]) - 1))
         m = np.zeros((H, W), np.uint8)
-        cv2.fillPoly(m, [np.round(q * 4).astype(np.int32)], 255, cv2.LINE_AA, shift=2)
-        m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 4)
-        _, _, tl = self.torso(f)
-        occ = ellipse(c.P(f, 0), (0.16 * tl, 0.21 * tl), 0, blur=8)  # beard never gets paint
-        return m * pm * (1 - occ)
+        for P in (self._pecs[0][i], self._pecs[1][i]):
+            cv2.fillPoly(m, [np.round(P * 4).astype(np.int32)], 255, cv2.LINE_AA, shift=2)
+        m = cv2.GaussianBlur(m.astype(np.float32) / 255, (0, 0), 3)
+        return m * self.c.person_mask(f, fr)
 
     def paint(self, t, f, fr):
         col, _ = state_color(t, *self.T)
