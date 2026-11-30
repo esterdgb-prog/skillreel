@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Advento da Reforma · portas</title>
+<style>
+  @font-face { font-family: "Jost"; src: url("../fonts/Jost-VF.ttf"); font-weight: 100 900; }
+  @font-face { font-family: "Cormorant"; src: url("../fonts/CormorantGaramond-VF.ttf"); font-weight: 300 700; }
+  @font-face { font-family: "Cormorant"; src: url("../fonts/CormorantGaramond-Italic-VF.ttf"); font-weight: 300 700; font-style: italic; }
+
+  :root {
+    --fundo: #0c1622; --moldura: #625f56; --ouro: #cabb9b; --creme: #f8f8f5;
+    --porta: #142538; --porta-claro: #1d3350; --porta-escuro: #0d1928;
+    --latao1: #f3e2b4; --latao2: #c9a86a; --latao3: #8a6a35;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--fundo); }
+  .slide { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--fundo); display: none; }
+  .slide.on { display: block; }
+  /* brilho de fundo muito sutil, para dar profundidade */
+  .slide::before { content: ""; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 70% 45% at 50% 50%, rgba(40,64,96,.35), transparent 70%); }
+  .frame { position: absolute; inset: 46px; border: 1.5px solid var(--moldura); }
+  .top { position: absolute; top: 108px; left: 110px; right: 110px; display: flex; justify-content: space-between;
+    font: 400 27px/1 "Jost", sans-serif; letter-spacing: .32em; color: var(--ouro); }
+  .top span:last-child { margin-right: -.32em; }
+  .star { position: absolute; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; }
+  .star svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 0 6px rgba(230,200,140,.45)); }
+  .logo { position: absolute; left: 50%; top: 1208px; transform: translateX(-50%); width: 236px; }
+  .logo img { width: 100%; display: block; }
+
+  /* ---------------------------------------------------------------- porta 3D */
+  .stage { position: absolute; left: 50%; top: 318px; width: 600px; height: 830px; transform: translateX(-50%); perspective: 2200px; perspective-origin: 50% 45%; }
+  .open .stage { left: 57.5%; }
+  .floor { position: absolute; left: -140px; right: -140px; top: 770px; height: 150px;
+    background: radial-gradient(ellipse 50% 60% at 50% 0%, rgba(232,196,120,.20), transparent 70%); }
+  .casing { position: absolute; left: 0; top: 0; width: 600px; height: 778px; border-radius: 10px 10px 2px 2px;
+    background: linear-gradient(90deg, #0f1d2e, #1b2f47 12%, #13253a 50%, #1b2f47 88%, #0f1d2e);
+    box-shadow: 0 40px 70px rgba(0,0,0,.65), inset 0 2px 0 rgba(255,255,255,.07), inset 0 0 0 1.5px rgba(202,187,155,.55); }
+  .casing::after { /* filete dourado interno da moldura */
+    content: ""; position: absolute; left: 22px; right: 22px; top: 22px; bottom: 0;
+    border: 1px solid rgba(202,187,155,.35); border-bottom: 0; border-radius: 6px 6px 0 0; }
+  .opening { position: absolute; left: 40px; top: 40px; width: 520px; height: 738px; border-radius: 4px 4px 0 0;
+    background: #050a10; box-shadow: inset 0 0 30px rgba(0,0,0,.9); overflow: visible; transform-style: preserve-3d; }
+  /* luz que vaza pelas frestas da porta fechada */
+  .leak { position: absolute; left: 6px; right: 6px; bottom: -2px; height: 6px; border-radius: 3px;
+    background: linear-gradient(90deg, transparent, #ffe7b0 15%, #fff4d6 50%, #ffe7b0 85%, transparent);
+    box-shadow: 0 0 18px 6px rgba(255,214,140,.55), 0 10px 40px 14px rgba(255,200,120,.25); }
+  .leak-side { position: absolute; right: -1px; top: 20px; bottom: 20px; width: 3px;
+    background: linear-gradient(180deg, transparent, rgba(255,230,170,.75) 30%, rgba(255,230,170,.75) 70%, transparent);
+    box-shadow: 0 0 12px 3px rgba(255,214,140,.35); }
+
+  .door { position: absolute; inset: 0; border-radius: 3px 3px 0 0; transform-origin: 0 50%; transform-style: preserve-3d;
+    background:
+      linear-gradient(100deg, rgba(255,255,255,.06), transparent 35%, transparent 70%, rgba(0,0,0,.25)),
+      linear-gradient(180deg, var(--porta-claro), var(--porta) 45%, var(--porta-escuro));
+    box-shadow: inset 0 0 0 1.5px rgba(202,187,155,.75), inset 0 2px 0 rgba(255,255,255,.10), inset 0 -18px 30px rgba(0,0,0,.35); }
+  .door .edge { /* espessura da folha (aparece quando abre) */
+    position: absolute; top: 0; right: 0; width: 34px; height: 100%; transform-origin: 100% 50%; transform: rotateY(-90deg);
+    background: linear-gradient(90deg, #0a1522, #1a2e45 40%, #0e1a2a); box-shadow: inset 0 0 0 1px rgba(202,187,155,.35); }
+  .panel { position: absolute; left: 58px; right: 64px; border-radius: 4px;
+    /* almofada em relevo: chanfro claro em cima/esquerda, escuro em baixo/direita */
+    border-style: solid; border-width: 16px;
+    border-color: #26405f #0a1421 #070f19 #1f3753;
+    background: linear-gradient(160deg, #1b3049, #132539 55%, #0f1f31);
+    box-shadow: 0 0 0 1px rgba(202,187,155,.40), inset 0 0 0 1px rgba(202,187,155,.22), 0 6px 14px rgba(0,0,0,.35); }
+  .panel.up { top: 56px; height: 268px; }
+  .panel.down { top: 368px; height: 316px; }
+  .numeral { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font: 600 170px/1 "Cormorant", serif; font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1;
+    background: linear-gradient(180deg, var(--latao1) 8%, var(--latao2) 48%, var(--latao3) 80%, #b9945a 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 3px 2px rgba(0,0,0,.65)) drop-shadow(0 0 14px rgba(230,195,120,.25)); padding-bottom: 14px; }
+  .knob { position: absolute; right: 12px; top: 330px; width: 40px; height: 76px; }
+  .knob .plate { position: absolute; left: 11px; top: 0; width: 18px; height: 76px; border-radius: 9px;
+    background: linear-gradient(90deg, var(--latao3), var(--latao1) 45%, var(--latao2) 70%, var(--latao3));
+    box-shadow: 0 3px 6px rgba(0,0,0,.6); }
+  .knob .ball { position: absolute; left: 2px; top: 20px; width: 36px; height: 36px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff6dc, var(--latao2) 45%, var(--latao3) 85%);
+    box-shadow: 4px 6px 10px rgba(0,0,0,.65), inset -2px -3px 5px rgba(0,0,0,.35); }
+
+  /* porta aberta */
+  .open .opening { background: radial-gradient(ellipse 90% 70% at 50% 100%, #50606d 0%, #2b3c4e 35%, #172a3e 70%, #132538 100%);
+    box-shadow: inset 0 0 0 1.5px rgba(202,187,155,.75), inset 0 0 60px rgba(0,0,0,.45); }
+  .open .numeral { display: none; }
+  .open .door { transform: rotateY(-112deg); box-shadow: inset 0 0 0 1.5px rgba(202,187,155,.75), inset 0 0 80px rgba(0,0,0,.55); }
+  .open .door::after { /* sombra na face da folha virada */
+    content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.05), rgba(0,0,0,.45)); }
+  .open .floor { background: radial-gradient(ellipse 40% 65% at 50% 0%, rgba(232,196,120,.30), transparent 70%); }
+  .rays { position: absolute; left: 0; right: 0; bottom: 0; height: 100%;
+    background: radial-gradient(ellipse 60% 40% at 50% 105%, rgba(255,226,165,.22), transparent 70%); pointer-events: none; }
+  .door-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 30px 40px; }
+  .kicker { font: 400 25px/1 "Jost", sans-serif; letter-spacing: .32em; color: var(--ouro); margin-right: -.32em; margin-bottom: 44px; }
+  .title { font: 600 82px/1.08 "Cormorant", serif; color: var(--creme); text-shadow: 0 2px 18px rgba(0,0,0,.45); }
+
+  /* ---------------------------------------------------------------- telas de texto */
+  .txt { position: absolute; left: 110px; right: 110px; }
+  .label { font: 400 25px/1 "Jost", sans-serif; letter-spacing: .32em; color: var(--ouro); }
+  .body { font: 300 41px/1.62 "Jost", sans-serif; color: var(--creme); margin-top: 38px; }
+  .body b { font-weight: 600; }
+  .rule { width: 100px; height: 1.5px; background: var(--moldura); }
+  .center { position: absolute; left: 0; right: 0; text-align: center; }
+  .big { font: 600 76px/1.32 "Cormorant", serif; color: var(--creme); }
+  .big i { font-style: italic; font-weight: 500; color: var(--ouro); }
+  .cta1 { font: 300 35px/1 "Jost", sans-serif; color: var(--creme); }
+  .cta1 b { font-weight: 500; color: var(--ouro); letter-spacing: .06em; font-size: 38px; }
+  .cta2 { font: 300 31px/1 "Jost", sans-serif; color: var(--creme); margin-top: 34px; }
+</style>
+</head>
+<body>
+<!-- estrela de quatro pontas (vetor) -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1dfb2"/><stop offset="1" stop-color="#bfa36c"/></linearGradient>
+    <symbol id="estrela" viewBox="0 0 100 100"><path d="M50 0 C54 36 64 46 100 50 C64 54 54 64 50 100 C46 64 36 54 0 50 C36 46 46 36 50 0Z" fill="url(#g)"/></symbol>
+  </defs>
+</svg>
+
+<!-- 1 · porta fechada -->
+<section class="slide" id="s1">
+  <div class="frame"></div>
+  <div class="top"><span class="t-porta"></span><span class="t-faltam"></span></div>
+  <div class="star" style="top:250px"><svg><use href="#estrela"/></svg></div>
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="casing"></div>
+    <div class="opening">
+      <div class="door">
+        <div class="edge"></div>
+        <div class="panel up"><div class="numeral"></div></div>
+        <div class="panel down"></div>
+        <div class="knob"><div class="plate"></div><div class="ball"></div></div>
+      </div>
+      <div class="leak"></div>
+    </div>
+  </div>
+  <div class="logo"><img src="assets/logo-resultax.png" alt="Resultax"></div>
+</section>
+
+<!-- 2 · porta aberta -->
+<section class="slide open" id="s2">
+  <div class="frame"></div>
+  <div class="top"><span class="t-porta"></span><span class="t-faltam"></span></div>
+  <div class="star" style="top:250px"><svg><use href="#estrela"/></svg></div>
+  <div class="stage">
+    <div class="floor"></div>
+    <div class="casing"></div>
+    <div class="opening">
+      <div class="rays"></div>
+      <div class="door-text">
+        <div class="kicker">O QUE MUDA</div>
+        <div class="title" id="titulo"></div>
+      </div>
+      <div class="door">
+        <div class="edge"></div>
+        <div class="panel up"><div class="numeral"></div></div>
+        <div class="panel down"></div>
+        <div class="knob"><div class="plate"></div><div class="ball"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="logo"><img src="assets/logo-resultax.png" alt="Resultax"></div>
+</section>
+
+<!-- 3 · como funciona hoje / o que muda -->
+<section class="slide" id="s3">
+  <div class="frame"></div>
+  <div class="top"><span class="t-porta"></span><span class="t-faltam"></span></div>
+  <div class="txt" style="top:326px">
+    <div class="label">COMO FUNCIONA HOJE</div>
+    <div class="body" id="hoje"></div>
+  </div>
+  <div class="txt" style="top:670px"><div class="rule"></div></div>
+  <div class="txt" style="top:766px">
+    <div class="label">O QUE MUDA</div>
+    <div class="body" id="muda"></div>
+  </div>
+  <div class="logo"><img src="assets/logo-resultax.png" alt="Resultax"></div>
+</section>
+
+<!-- 4 · fechamento -->
+<section class="slide" id="s4">
+  <div class="frame"></div>
+  <div class="top"><span class="t-porta"></span><span class="t-faltam"></span></div>
+  <div class="star" style="top:368px"><svg><use href="#estrela"/></svg></div>
+  <div class="center" style="top:448px">
+    <div class="big" id="fecho"></div>
+  </div>
+  <div class="center" style="top:776px"><div class="rule" style="margin:0 auto;width:110px"></div></div>
+  <div class="center" style="top:832px">
+    <div class="cta1">comente <b>ADVENTO</b></div>
+    <div class="cta2">e acompanhe as 30 portas até 31/12</div>
+  </div>
+  <div class="logo"><img src="assets/logo-resultax.png" alt="Resultax"></div>
+</section>
+
+<script src="portas-dados.js"></script>
+<script>
+  const q = new URLSearchParams(location.search);
+  const p = Number(q.get("p") || "1"), s = q.get("s") || "1";
+  const d = PORTAS[p - 1];
+  // marcação: **negrito**, *itálico dourado*, | quebra de linha
+  const fmt = t => t.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\|/g, "<br>");
+  document.querySelectorAll(".t-porta").forEach(e => e.textContent = "PORTA " + String(p).padStart(2, "0"));
+  document.querySelectorAll(".t-faltam").forEach(e => e.textContent = "FALTAM " + (31 - p) + " DIAS");
+  document.querySelectorAll(".numeral").forEach(e => e.textContent = String(p));
+  const t = document.getElementById("titulo"); t.innerHTML = fmt(d.titulo); if (d.tituloPx) t.style.fontSize = d.tituloPx + "px";
+  document.getElementById("hoje").innerHTML = fmt(d.hoje);
+  document.getElementById("muda").innerHTML = fmt(d.muda);
+  document.getElementById("fecho").innerHTML = fmt(d.fecho);
+  document.getElementById("s" + s).classList.add("on");
+</script>
+</body>
+</html>
