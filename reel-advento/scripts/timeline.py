@@ -4,30 +4,30 @@ BEAT = 60 / BPM          # 0.6 s
 DUR = 57.6               # 96 tempos
 
 # Narração: (início no vídeo novo, início no original, fim no original, texto)
-VOICE = [
-    (0.40,  2.30,  3.10, "Advento."),
-    (1.55,  3.33,  4.95, "Uma palavra que vem do latim"),
-    (3.35,  5.26,  6.20, "adventus."),
-    (4.75,  7.49,  9.25, "Significa: chegada."),
-    (7.00, 11.97, 13.42, "Na tradição cristã,"),
-    (8.75, 13.78, 15.66, "é o tempo que prepara o Natal."),
-    (11.85, 20.88, 21.65, "No direito,"),
-    (12.95, 22.09, 23.70, "guarda o mesmo sentido:"),
-    (14.85, 24.24, 26.45, "a chegada de uma nova norma."),
-    (17.75, 30.12, 35.18, "No primeiro dia de janeiro, começa a valer a Reforma Tributária do Consumo."),
-    (23.70, 39.23, 41.46, "Por isso, durante o mês de dezembro,"),
-    (26.15, 41.73, 43.40, "iniciaremos uma campanha:"),
-    (28.15, 44.20, 46.50, "o Advento da Reforma Tributária."),
-    (31.50, 50.20, 53.35, "Vamos abrir 30 portas durante o mês inteiro,"),
-    (34.85, 54.04, 54.97, "uma por dia."),
-    (36.20, 57.97, 60.60, "Cada uma abordará um tema específico."),
-    (39.30, 61.76, 64.75, "Será uma contagem regressiva até janeiro."),
-    (43.60, 70.40, 72.12, "É um assunto de todos."),
-    (45.70, 73.25, 73.85, "Amanhã"),
-    (46.60, 74.17, 76.35, "será aberta a primeira porta."),
+VOICE = [  # início de cada trecho recuado até a subida real da fala (revisado: nenhuma sílaba comida)
+    (0.39, 2.29, 3.10, 'Advento.'),
+    (1.55, 3.33, 4.95, 'Uma palavra que vem do latim'),
+    (3.34, 5.25, 6.20, 'adventus.'),
+    (4.73, 7.47, 9.25, 'Significa: chegada.'),
+    (7.00, 11.97, 13.42, 'Na tradição cristã,'),
+    (8.72, 13.75, 15.66, 'é o tempo que prepara o Natal.'),
+    (11.83, 20.86, 21.65, 'No direito,'),
+    (12.90, 22.04, 23.70, 'guarda o mesmo sentido:'),
+    (14.77, 24.16, 26.45, 'a chegada de uma nova norma.'),
+    (17.75, 30.12, 35.18, 'No primeiro dia de janeiro, começa a valer a Reforma Tributária do Consumo.'),
+    (23.61, 39.14, 41.46, 'Por isso, durante o mês de dezembro,'),
+    (26.05, 41.63, 43.40, 'iniciaremos uma campanha:'),
+    (28.05, 44.10, 46.50, 'o Advento da Reforma Tributária.'),
+    (31.39, 50.09, 53.35, 'Vamos abrir 30 portas durante o mês inteiro,'),
+    (34.72, 53.91, 54.97, 'uma por dia.'),
+    (36.06, 57.83, 60.60, 'Cada uma abordará um tema específico.'),
+    (39.13, 61.59, 64.75, 'Será uma contagem regressiva até janeiro.'),
+    (43.55, 70.35, 72.12, 'É um assunto de todos.'),
+    (45.46, 73.01, 73.85, 'Amanhã'),
+    (46.42, 73.99, 76.35, 'será aberta a primeira porta.'),
     # removido: "Ficou com dúvida? Comente aqui embaixo." (80.74–83.10)
-    (51.50, 84.36, 85.46, "Resultax."),
-    (52.90, 85.76, 88.70, "Transformando confiança em resultados."),
+    (51.27, 84.13, 85.46, 'Resultax.'),
+    (52.70, 85.56, 88.70, 'Transformando confiança em resultados.'),
 ]
 
 # Efeitos sonoros: (tempo, tipo, ganho_dB, extra)
