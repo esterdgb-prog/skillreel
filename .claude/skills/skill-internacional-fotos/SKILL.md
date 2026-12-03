@@ -29,6 +29,10 @@ de 4 rodadas de ajuste. Tudo o que a cliente pediu naquelas rodadas já está aq
 | sem fundo branco/vazio (o papel branco foi recusado) | regras de escolha das cenas |
 | **paisagens bonitas** | céu azul, pôr do sol, mar, drone, lugares conhecidos; nada de céu cinza/nublado (o São Paulo cinza foi trocado pelo Rio) |
 
+| pedido da cliente no reel "Dupla cidadania" (dez/2026) | como esta skill já entrega |
+|---|---|
+| **vídeo dela como fundo do gancho** (link do Drive) + "um letreiro legal" | `exemplo/REEL-DUPLA-CIDADANIA.md`: baixar sem login, sem o som original, 2 tomadas (aberta com a cena descida p/ caber o letreiro no alto · fechada depois do glitch), letreiro que reage à fala (`letreiro()` em `exemplo/beats-dupla-cidadania.js`) |
+
 Base técnica: a skill **`reel`** (motor de corte + motor VSL + `pixabay.py` + `mixar-sfx.py`). Esta skill só diz
 **como usá-la para a Resultax**. Leia antes, inteiros: `.claude/skills/reel/regras-da-casa.md` →
 `.claude/skills/reel/SKILL.md` (seções 1, 1b, 2, 4) → `exemplo/beats-reel65.js` (a régua de qualidade) →
