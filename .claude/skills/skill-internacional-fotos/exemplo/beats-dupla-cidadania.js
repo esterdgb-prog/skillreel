@@ -77,13 +77,12 @@ K.stamp("CUSTA CARO", A("custam caro"), { x: 330, y: 1300, rot: -6, until: A("a 
 
 // 2) "A Receita não olha qual passaporte você usa no aeroporto" — corredor do aeroporto
 const t2 = A("a receita não") - 0.12;
-toFull(t2);
+K.layout("full", t2); // já estava em tela cheia: sem esconder a legenda (o "A Receita" sumia)
 K.punch(A("passaporte"), 1.12);
 K.stack([
   { text: "não olha", t: A("não olha"), style: "blur" },
   { text: "o passaporte", t: A("passaporte"), style: "glow" },
 ], { top: 1150, size: 78, gap: 98, until: A("ela olha") - 0.12 });
-K.hideMouth(t2, A("ela olha"));
 
 // 3) "ela olha onde é a sua residência fiscal" — SPLIT: passaporte ✕ × residência fiscal ✓ (cidade vista de cima)
 const t3 = A("ela olha") - 0.12;
@@ -111,7 +110,6 @@ K.stack([
   { text: "continua", t: A("continua sendo"), style: "blur" },
   { text: "residente", t: A("residente"), style: "glow" },
 ], { top: 1150, size: 80, gap: 100, until: A("mesmo morando") - 0.12 });
-K.hideMouth(A("continua sendo") - 0.1, A("mesmo morando"));
 
 // 5) "mesmo morando em outro país, e mesmo que você nunca mais tenha usado o passaporte brasileiro" — SPLIT, lago italiano
 const t5 = A("mesmo morando") - 0.1;
@@ -140,7 +138,6 @@ K.stack([
   { text: "tudo que", t: A("tudo o que"), style: "blur" },
   { text: "ganha lá fora", t: A("ganha"), style: "glow" },
 ], { top: 1150, size: 76, gap: 96, until: A("pode continuar") - 0.12 });
-K.hideMouth(A("tudo o que") - 0.1, A("pode continuar"));
 
 // 7) "pode continuar entrando na conta do Leão" — o leão (símbolo da Receita)
 K.punch(A("na conta"), 1.1);
@@ -149,7 +146,6 @@ K.stack([
   { text: "na conta", t: A("na conta"), style: "blur" },
   { text: "do Leão", t: A("leão"), style: "glow" },
 ], { top: 1150, size: 86, gap: 104, until: A("salário") - 0.12 });
-K.hideMouth(A("na conta") - 0.1, A("salário"));
 
 // 8) "Salário, aluguel, investimento" — TELA CHEIA de motion graphics: os três que entram na conta do Leão
 const telaGrafica = (t0, t1) => {
@@ -211,7 +207,6 @@ K.stack([
   { text: "direitos", t: A("direitos"), style: "blur" },
   { text: "no outro país", t: A("no outro país"), style: "glow" },
 ], { top: 1150, size: 78, gap: 98, until: A("quem resolve") - 0.12 });
-K.hideMouth(A("direitos") - 0.1, A("quem resolve"));
 
 // 11) "Quem resolve a sua situação com o Brasil é a saída fiscal" — SPLIT, aperto de mão: SAÍDA FISCAL gigante
 const t11 = A("quem resolve") - 0.1;
@@ -232,7 +227,7 @@ K.panel(`
 
 // 12) CTA "Se você se viu nesse vídeo, o link da Bio leva direto para a nossa equipe analisar o seu caso" — logo + botão
 const t12 = A("se você se viu") - 0.1;
-toFull(t12);
+K.layout("full", t12 - 0.22, 0.3); K.hideMouth(t12 - 0.27, t12 + 0.05); // abre um pouco antes: o "Se você se" sumia na animação
 const logo = (t, { y, h, until, escurecer }) => {
   if (escurecer) {
     const v = K.mk("#ui", "k", "", { left: "0", top: "0", width: "1080px", height: "1920px",

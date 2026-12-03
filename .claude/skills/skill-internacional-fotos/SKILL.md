@@ -31,6 +31,7 @@ de 4 rodadas de ajuste. Tudo o que a cliente pediu naquelas rodadas já está aq
 
 | pedido da cliente no reel "Dupla cidadania" (dez/2026) | como esta skill já entrega |
 |---|---|
+| **"comeu o 'A Receita' na legenda"** (a legenda sumia em tela cheia sob o lettering do peito e na troca FULL→FULL) | em tela cheia a legenda **nunca some**: com `K.stack` no peito ela desce para y ≈ 1430 (`ferramentas/legenda-abaixo.py`), sem `K.hideMouth` nesses trechos; troca FULL→FULL é só `K.layout("full", t)` (sem o `toFull`, que esconde 0,5 s); CTA que vem de SPLIT abre o layout 0,22 s antes. Antes do render: `node ferramentas/conferir-legenda.js motor <porta>` (servidor local em `motor/`) lista toda palavra que não aparece |
 | **vídeo dela como fundo do gancho** (link do Drive) + "um letreiro legal" | `exemplo/REEL-DUPLA-CIDADANIA.md`: baixar sem login, sem o som original, 2 tomadas (aberta com a cena descida p/ caber o letreiro no alto · fechada depois do glitch), letreiro que reage à fala (`letreiro()` em `exemplo/beats-dupla-cidadania.js`) |
 
 Base técnica: a skill **`reel`** (motor de corte + motor VSL + `pixabay.py` + `mixar-sfx.py`). Esta skill só diz

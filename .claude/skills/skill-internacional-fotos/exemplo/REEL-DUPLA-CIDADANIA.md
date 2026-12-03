@@ -42,3 +42,12 @@ segundos" (ao lado da cabeça, não em cima) e carimbo "CUSTA CARO". Cuidado: es
 
 Fotos dos cards: 4521073 (imóvel), 2261495 (herança), 256319 (conta). Corte: "isso" de "Na prática, isso significa"
 era comido → `ajustes.json {"force": [[29.40, 30.90]]}`. Whisper: "Bill" → Bio, "leão" → Leão.
+
+## v2 — "comeu o 'A Receita' na legenda"
+A cliente aprovou o resto ("não mude mais nada") e apontou palavras faltando na legenda logo depois do gancho. Causa: em
+tela cheia com lettering no peito o beats escondia a legenda (`K.hideMouth`) a cena inteira, e o `toFull` da troca
+FULL→FULL (10,9 s) escondia mais 0,5 s. A conferência palavra a palavra (`ferramentas/conferir-legenda.js`) achou
+também "sendo", "o que você ganha lá", "na conta do Leão", "dá direitos no outro país" e o "Se você se" do CTA.
+Correção sem mexer no visual: legenda desce para y ≈ 1430 sob o lettering (`ferramentas/legenda-abaixo.py`), troca
+FULL→FULL sem esconder, CTA abre o layout 0,22 s antes. Ficam sem legenda, de propósito (padrão aprovado): o gancho (o
+letreiro faz o papel), os trechos em SPLIT e a tela cheia de gráficos (as palavras estão nos cards).
