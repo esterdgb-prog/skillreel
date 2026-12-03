@@ -48,6 +48,11 @@ A cliente aprovou o resto ("não mude mais nada") e apontou palavras faltando na
 tela cheia com lettering no peito o beats escondia a legenda (`K.hideMouth`) a cena inteira, e o `toFull` da troca
 FULL→FULL (10,9 s) escondia mais 0,5 s. A conferência palavra a palavra (`ferramentas/conferir-legenda.js`) achou
 também "sendo", "o que você ganha lá", "na conta do Leão", "dá direitos no outro país" e o "Se você se" do CTA.
-Correção sem mexer no visual: legenda desce para y ≈ 1430 sob o lettering (`ferramentas/legenda-abaixo.py`), troca
-FULL→FULL sem esconder, CTA abre o layout 0,22 s antes. Ficam sem legenda, de propósito (padrão aprovado): o gancho (o
+Correção sem mexer no visual: legenda desceu para y ≈ 1430 sob o lettering, troca FULL→FULL sem esconder, CTA abre o
+layout 0,22 s antes. Ficam sem legenda, de propósito (padrão aprovado): o gancho (o
 letreiro faz o papel), os trechos em SPLIT e a tela cheia de gráficos (as palavras estão nos cards).
+
+## v3 — "quando colocar palavras em destaque em maiúsculo, não precisa da legenda junto. Fica muita informação escrita"
+A legenda sob o lettering (v2) foi recusada. Regra final: a legenda aparece normalmente e **some só enquanto o lettering
+em maiúsculas está na tela** (do 1º item do `K.stack` até o fim da cena). Assim "A Receita" aparece antes de
+"NÃO OLHA / O PASSAPORTE", e nada é escrito duas vezes.

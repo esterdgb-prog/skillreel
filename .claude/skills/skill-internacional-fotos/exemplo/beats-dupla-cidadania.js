@@ -246,6 +246,11 @@ logo(t12 + 0.15, { y: 300, h: 290, escurecer: true });
 K.pill("Nossa equipe analisa o seu caso", A("nossa equipe"), { y: 640, icon: "user", sm: true, up: true });
 K.cta("Link na bio", A("se você se viu") + 0.3, { y: 1300, w: 760, clickAt: A("link") - A("se você se viu") - 0.3 + 0.05 });
 
+// legenda some enquanto o lettering em maiúsculas está na tela (pedido da cliente: "não precisa da legenda junto");
+// antes dele a legenda aparece normalmente (ex.: "A Receita" logo depois do gancho)
+[["não olha", "ela olha"], ["continua sendo", "mesmo morando"], ["tudo o que", "pode continuar"], ["na conta", "salário"], ["direitos", "quem resolve"]]
+  .forEach(([a, b]) => K.hideMouth(A(a) - 0.05, A(b)));
+
 // legenda (rastreio fixo, centralizada; só em tela cheia)
 K.mouthCaps({ accent: ["dupla", "cidadania", "Receita", "Federal", "atenção", "30", "segundos", "caro", "passaporte", "residência", "fiscal",
   "formalizar", "saída", "residente", "país", "brasileiro", "prática", "fora", "Leão", "pior", "CPF", "pendências", "direitos", "Brasil", "Bio", "link", "equipe"] });
