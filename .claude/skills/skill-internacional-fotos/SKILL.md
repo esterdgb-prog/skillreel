@@ -51,6 +51,9 @@ exemplo/beats-reel65.js      o beats.js final do Reel 65 (v5), com a trilha de e
 exemplo/REEL65.md            roteiro, mapa, as 15 cenas (ids do Pixabay), fotos, fontes, lições de cada rodada
 exemplo/beats-reel61.js      Reel 61 (v2): título no gancho, glitch forte, tela cheia de gráficos (linha do tempo)
 exemplo/REEL61.md            roteiro, mapa, cenas e o que a cliente pediu na v2
+exemplo/beats-reel72.js      Reel 72 (v1): calendário do prazo, etapas 1 e 2, toSplit com enquadramento por cena
+exemplo/REEL72.md            roteiro, mapa, cenas e lições (consoantes comidas no corte, limite do Pixabay)
+ferramentas/medir-cortes.py  mede o som de cada trecho removido no corte (pega "s" e "de" comidos)
 ```
 `S=.claude/skills/reel` · `F=.claude/skills/skill-internacional-fotos` (caminhos a partir da raiz do repositório).
 Chave do Pixabay: variável `PIXABAY_API_KEY` (já configurada no ambiente; **nunca** imprima o valor).
@@ -69,6 +72,7 @@ ffmpeg -f lavfi -i color=c=black:s=1080x1920:r=30 -i bruto/<audio>.mp3 -shortest
 python3 $S/corte/scripts/1-tomadas.py bruto/bruto.mp4 corte && cat corte/tomadas.txt
 # corte/keeps.json: locução limpa → um keep por frase, só saem as pausas (retomada/erro: a melhor tomada)
 python3 $S/corte/scripts/2-vicios.py corte && python3 $S/corte/scripts/3-corte.py bruto/bruto.mp4 corte
+python3 $F/ferramentas/medir-cortes.py corte     # acusou FALA? proteja com force em corte/ajustes.json e corte de novo
 python3 $S/corte/scripts/4-conferir.py corte --prompt "Resultax Internacional, Receita Federal, saída fiscal" && cat corte/conferencia.txt
 ```
 Critério: texto do corte idêntico à fala, **nenhuma palavra comida** (no 65, "o imposto" sumia no fim de um trecho:
