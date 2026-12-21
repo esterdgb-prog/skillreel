@@ -49,3 +49,6 @@ mesmo prazo da declaração anual do IR (gov.br/mre, *Orientações para brasile
 - **HTTP 429 no Pixabay** depois de ~7 vídeos seguidos: o servidor pede ~105 s. Espere 130 s e continue; não insista antes.
 - Num laço `while read`, chame o `pixabay.py` com `</dev/null` (o ffmpeg come a lista do laço).
 - Não use dois apertos de mão em cenas vizinhas; pílula riscada diz o que faltou ("Comunicação no prazo"), sem "não".
+- **Texto que pisca:** no kit, a 2ª linha de um `K.stack`, as palavras de um `K.section` e as da legenda apareciam prontas,
+  sumiam e reentravam na palavra. O bloco **SEM PISCA** no fim do `beats-reel72.js` esconde cada elemento até a vez dele:
+  copie-o sempre, como última coisa do `beats.js`.

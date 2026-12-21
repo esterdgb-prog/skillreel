@@ -140,6 +140,8 @@ python3 ../../$F/ferramentas/sem-rosto.py                    # rastreio fixo, vs
   própria tela em `SRC` e no `../assets/SOURCES.md`. Se não achar fonte oficial, mostre só o que a fala diz e
   avise na entrega ("vale um contador conferir"). Planalto (planalto.gov.br) é bloqueado na rede: use a busca na web.
 - `K.mouthCaps({accent: [...]})` por último, com as palavras-chave da fala (inclua "Resultax", "Bio", "link").
+- **Última coisa do arquivo: o bloco SEM PISCA** do `exemplo/beats-reel72.js` (sem ele, linhas e palavras aparecem antes
+  da hora, somem e reentram). Confira num quadro entre a 1ª e a 2ª linha de um `K.stack`.
 - **Armadilhas já vistas (Reel 61):**
   - A legenda em FULL fica em y ≈ 1190. Uma `K.chain` de 3 itens no peito bate nela: esconda a boca (`K.hideMouth`)
     no trecho, ou ponha a corrente no alto (`y: 380`) quando não houver título ali.

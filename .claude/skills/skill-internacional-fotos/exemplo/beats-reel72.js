@@ -295,3 +295,22 @@ S("impacto", A("agora") - 0.05);               // AGORA (flash)
 S("brilho", A("resultax") + 0.1);              // logo
 S("check", A("todas as"));                     // comunicação ✓
 S("click", A("link") + 0.05);                  // clique no botão
+
+// ===================== SEM PISCA =====================
+// O kit entra cada linha/palavra com fromTo(immediateRender:false): antes da vez dela, a linha já aparecia pronta e
+// piscava ao entrar. Aqui todo elemento cuja 1ª animação de opacidade parte de 0 já nasce escondido.
+{
+  const primeira = new Map();
+  K.tl.getChildren(true, true, false).forEach((tw) => {
+    const v = tw.vars || {}, de = v.startAt || {};
+    if (v.opacity == null && de.opacity == null) return;
+    tw.targets().forEach((el) => {
+      if (!(el instanceof Element)) return;
+      const p = primeira.get(el);
+      if (!p || tw.startTime() < p.t) primeira.set(el, { t: tw.startTime(), some: de.opacity === 0 });
+    });
+  });
+  let n = 0;
+  primeira.forEach((p, el) => { if (p.some && p.t > 0) { el.style.opacity = "0"; n++; } });
+  console.log("sem pisca:", n, "elementos escondidos até a entrada");
+}
