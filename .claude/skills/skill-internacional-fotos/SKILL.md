@@ -53,6 +53,8 @@ exemplo/beats-reel61.js      Reel 61 (v2): título no gancho, glitch forte, tela
 exemplo/REEL61.md            roteiro, mapa, cenas e o que a cliente pediu na v2
 exemplo/beats-reel72.js      Reel 72 (v1): calendário do prazo, etapas 1 e 2, toSplit com enquadramento por cena
 exemplo/REEL72.md            roteiro, mapa, cenas e lições (consoantes comidas no corte, limite do Pixabay)
+exemplo/beats-reel75.js      Reel 75 (v1): cartão ilustrado, 2 etapas e comparação "São coisas diferentes" em tela cheia
+exemplo/REEL75.md            roteiro, mapa, cenas e lições (aviso de IA do Pixabay, montar com fundo provisório)
 ferramentas/medir-cortes.py  mede o som de cada trecho removido no corte (pega "s" e "de" comidos)
 ```
 `S=.claude/skills/reel` · `F=.claude/skills/skill-internacional-fotos` (caminhos a partir da raiz do repositório).
@@ -86,7 +88,8 @@ proteja com `force`/`raw` e corte de novo), nenhuma pausa > 0,25 s. Ritmo do 65:
    ```bash
    python3 $S/ferramentas/pixabay.py buscar "avião decolando" --tipo video --n 9 --folha qa/busca/c01.jpg
    ```
-   Rode as buscas em paralelo (`&` + `wait`) e **olhe as folhas** (Read) antes de escolher.
+   Busque **no máximo 5 por vez** (o limite do Pixabay conta as miniaturas também), **olhe as folhas** (Read) e o aviso
+   `⚠ GERADO POR IA` no `.txt` antes de escolher. Reaproveite as folhas dos reels anteriores (`../reel-*/qa/busca`).
    **Antes de escolher, marque os repetidos:** `python3 $F/ferramentas/midias.py filtrar qa/busca/*.txt` — evite todo
    id com ⛔ (vale vídeo e foto). Só veio repetido? Mude os termos (sinônimo, outro ângulo, outra cidade) e busque de
    novo. **Repetir é permitido só em último caso** (nenhuma opção boa depois de 2–3 buscas diferentes) ou quando a

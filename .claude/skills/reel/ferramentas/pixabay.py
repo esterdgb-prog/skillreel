@@ -60,8 +60,19 @@ def api(tipo, **params):
 
 
 def baixar_url(url, destino):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(destino, "wb") as f:
-        shutil.copyfileobj(r, f)
+    """Baixa respeitando o limite do CDN: no HTTP 429 espera o Retry-After que ele pede (insistir antes não adianta)."""
+    for vez in range(6):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=120) as r, open(destino, "wb") as f:
+                shutil.copyfileobj(r, f)
+            return
+        except urllib.error.HTTPError as e:
+            if e.code != 429 or vez == 5:
+                raise
+            ra = e.headers.get("Retry-After") or ""
+            espera = min(int(ra) if ra.isdigit() else 60, 600) + 3
+            print(f"Pixabay pediu {espera} s de espera (429)…", file=sys.stderr, flush=True)
+            time.sleep(espera)
 
 
 def melhor_video(h, vertical=False):
@@ -78,7 +89,7 @@ def melhor_video(h, vertical=False):
 
 def eh_ia(h):
     t = (h.get("tags") or "").lower()
-    return any(k in t for k in ("ai gerado", "ai generated", "gerado por ia", "gerado por ai", "ia gerado", "generative ai"))
+    return bool(h.get("isAiGenerated")) or any(k in t for k in ("ai gerado", "ai generated", "gerado por ia", "gerado por ai", "ia gerado", "generative ai"))
 
 
 def miniatura(h, tipo):
