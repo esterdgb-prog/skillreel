@@ -1,7 +1,7 @@
 # Reel 72 · Resultax Internacional · "Saiu do Brasil em 2026?" (prazo da saída fiscal)
 
 Feito em 21/12/2026 só com o áudio (65,6 s, wav 24 kHz mono) → corte de 63,1 s (só pausas; tomada única). 16 cenas +
-2 fotos, nenhuma repetida dos Reels 61 e 65. O `beats.js` (v1) está em `beats-reel72.js`.
+2 fotos, nenhuma repetida dos Reels 61 e 65. **Aprovado na v1.** O `beats.js` está em `beats-reel72.js`.
 
 ## Roteiro (texto do corte, já corrigido)
 Saiu do Brasil em 2026? Então você tem até o fim de fevereiro de 2027 para fazer a comunicação de saída definitiva. Ela é
