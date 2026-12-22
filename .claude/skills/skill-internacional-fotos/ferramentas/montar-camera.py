@@ -41,7 +41,9 @@ def main():
         if dc + 0.02 < d:
             print(f"AVISO: {c} tem {dc:.2f} s e o trecho {i + 1} pede {d:.2f} s (baixe com --ate maior)")
         args += ["-i", c]
-        fc.append(f"[{i}:v]trim=0:{d:.4f},setpts=PTS-STARTPTS,fps=30,format=yuv420p[v{i}]")
+        # corte por QUADRO exato: por tempo, cada trecho arredondava para cima e o atraso somava (0,17 s no fim do reel)
+        q = round(b[i + 1] * 30) - round(b[i] * 30) + (2 if i == len(clips) - 1 else 0)
+        fc.append(f"[{i}:v]fps=30,tpad=stop_mode=clone:stop=3,trim=end_frame={q},setpts=PTS-STARTPTS,format=yuv420p[v{i}]")
     n = len(clips)
     args += ["-i", "corte/corte.wav"]
     fc.append("".join(f"[v{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=0[v]")

@@ -38,3 +38,6 @@ Fotos dos cards: 2568782 (bandeira dos EUA na praia), 2690912 (bandeira do Brasi
   depois é só reencodar `motor/assets/clean.mp4` (−g 30) com a câmera de verdade.
 - Olhe o **fim** de cada clipe, não só o começo: pessoa que sai do quadro, livro em inglês que aparece, mão borrada.
 - Pílula não repete a legenda que está na tela naquele segundo: diga outra coisa ("Dúvida comum", "Do jeito certo").
+- **Cena atrasada:** o `montar-camera.py` cortava por tempo e cada trecho arredondava um quadro para cima; no fim do reel a
+  troca de cena vinha 0,17 s depois da peça e a cena antiga piscava. Agora corta por quadro exato. A `telaGrafica` termina
+  0,03 s **depois** do corte (`C[n] + 0.03`), para nunca mostrar a cena que ficou embaixo dela.

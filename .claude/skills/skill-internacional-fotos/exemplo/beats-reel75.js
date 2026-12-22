@@ -113,7 +113,7 @@ K.stack([
   { text: "a saída fiscal", t: A("saída fiscal"), style: "glow" },
 ], { top: 1150, size: 76, gap: 98, until: t6 - 0.02 });
 K.hideMouth(A("é preciso") - 0.05, t6);
-telaGrafica(t6, C[6] - 0.02);
+telaGrafica(t6, C[6] + 0.03);
 K.section({ kicker: "Saída fiscal", title: "São duas etapas", acc: [1, 2] }, t6 + 0.08, { y: 500, size: 84, until: C[6] - 0.1 });
 const ETAPA = (cls, top, n, t1, t2, on) => `<div class="${cls}" style="position:absolute;left:36px;right:36px;top:${top}px;height:200px;border-radius:24px;box-sizing:border-box;padding:0 30px;display:flex;align-items:center;gap:28px;${on
   ? "background:linear-gradient(90deg,var(--btnA),var(--btnB));box-shadow:var(--glow);color:var(--onAcc,#17130a)" : "background:rgba(255,255,255,.05);border:1px solid rgba(var(--accRGB),.35)"}">
@@ -170,7 +170,7 @@ K.stack([
 K.hideMouth(A("situação") - 0.05, t11);
 
 // 11) "A saída fiscal resolve a sua situação fiscal no Brasil" — TELA CHEIA: cada um resolve uma coisa
-telaGrafica(t11, C[10] - 0.02);
+telaGrafica(t11, C[10] + 0.03);
 K.section({ kicker: "Não confunda", title: "São coisas diferentes", acc: [2] }, t11 + 0.08, { y: 560, size: 80, until: C[10] - 0.1 });
 K.panel(`
   ${ETAPA("e1", 36, ICO("user", "var(--lav)", 2.2, 54), "Green Card", "situação imigratória nos Estados Unidos", false)}
@@ -187,7 +187,7 @@ K.panel(`
 // 12) "A Resultax Internacional cuida de todas as etapas da sua saída fiscal" — SPLIT: logo + as duas etapas ✓
 const t12 = C[10];
 toSplit(t12, "50% 20%");
-logo(Math.max(A("resultax"), t12 + 0.1), { y: SPLIT_TOP + 10, h: 250, until: C[11] - 0.12 });
+logo(Math.max(A("resultax"), t12 + 0.2), { y: SPLIT_TOP + 10, h: 250, until: C[11] - 0.12 });
 K.panel(`
   <div style="position:absolute;left:40px;right:40px;top:34px">
     <div class="kick" style="font:600 22px/1 var(--fM);letter-spacing:.2em;color:var(--lavT);text-transform:uppercase;margin-bottom:10px">Cuida de todas as etapas</div>
