@@ -1,0 +1,21 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Anton;src:url(fontes/Anton.ttf)}*{margin:0}body{width:1080px;height:1920px;position:relative;overflow:hidden;background:url(base.png)}
+.t{position:absolute;left:44px;font-family:Anton;color:#fff;line-height:1.13;-webkit-text-stroke:13px #0b0b0d;paint-order:stroke fill;filter:drop-shadow(0 7px 0 rgba(0,0,0,.55));white-space:nowrap}
+.p{position:absolute;left:44px;display:flex;align-items:center;gap:16px;font-family:Anton;font-size:74px;line-height:1;color:#fff;padding:12px 32px 16px 16px;border-radius:26px;box-shadow:0 8px 0 rgba(0,0,0,.5)}
+svg.a{position:absolute;left:0;top:0}</style><body>
+<div id=o></div><script>
+const X=`<svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#fff"/><path d="M24 24l28 28M52 24l-28 28" stroke="#E3202B" stroke-width="11" stroke-linecap="round"/></svg>`,
+C=`<svg width="76" height="76" viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#fff"/><path d="M21 40l12 12 23-27" fill="none" stroke="#14A44A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+window.go=M=>{let g='';
+ const ang=m=>Math.atan2(m.om[0]-m.qu[0],m.qu[1]-m.om[1]),pt=(m,r,a)=>[m.qu[0]+r*Math.sin(a),m.qu[1]-r*Math.cos(a)];
+ M.forEach((m,k)=>{const a=ang(m),cor=k?'#12B04C':'#F0222E',q=m.qu,R=k?318:400,e=pt(m,Math.hypot(m.om[0]-q[0],m.om[1]-q[1])+16,a),v=pt(m,R,0);
+  g+=`<path d="M${q}L${v}" stroke="#fff" stroke-width="7" stroke-dasharray="6 20" stroke-linecap="round" opacity=".95"/>`;
+  g+=`<path d="M${q}L${e}" stroke="#0b0b0d" stroke-width="30" stroke-linecap="round" opacity=".55"/><path d="M${q}L${e}" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="M${q}L${e}" stroke="${cor}" stroke-width="9" stroke-linecap="round"/>`;
+  for(const p of [q,e])g+=`<circle cx="${p[0]}" cy="${p[1]}" r="19" fill="#fff" stroke="${cor}" stroke-width="9"/>`;
+  if(!k){const r=335,a0=.05,a1=a-.2,s=pt(m,r,a0),f=pt(m,r,a1),tx=Math.cos(a1+.12),ty=Math.sin(a1+.12),n=[-ty,tx],h=[f[0]+tx*44,f[1]+ty*44],b1=[f[0]+n[0]*36,f[1]+n[1]*36],b2=[f[0]-n[0]*36,f[1]-n[1]*36];
+   for(const [w,c] of [[30,'#0b0b0d'],[17,'#FFD60A']])g+=`<path d="M${s}A${r} ${r} 0 0 1 ${f}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${b1}L${h}L${b2}Z" fill="${c}" stroke="${c}" stroke-width="${c=='#FFD60A'?4:17}" stroke-linejoin="round"/>`}
+  else{const y=m.pu[1]-78,x0=300,x1=545,d=(x)=>y+(x-x0)*.13-20;
+   for(const [w,c] of [[30,'#0b0b0d'],[17,'#FFD60A']])g+=`<path d="M${x0} ${d(x0)}L${x1} ${d(x1)}" stroke="${c}" stroke-width="${w}"/><path d="M${x1} ${d(x1)-36}L${x1+46} ${d(x1+46)}L${x1-9} ${d(x1)+36}Z" fill="${c}" stroke="${c}" stroke-width="${c=='#FFD60A'?4:17}" stroke-linejoin="round"/>`}
+ });
+ document.getElementById('o').innerHTML=`<svg class=a width=1080 height=1920>${g}<rect y="954" width="1080" height="12" fill="#fff"/></svg>
+ <div class=p style="top:112px;background:#E3202B">${X}ERRADO</div><div class=t style="top:222px;font-size:88px">JOGAR O TRONCO<br>PRA TRÁS</div>
+ <div class=p style="top:1010px;background:#14A44A">${C}CERTO</div><div class=t style="top:1120px;font-size:104px">TRONCO FIRME</div>`}</script>
