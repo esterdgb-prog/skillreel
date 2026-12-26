@@ -1,0 +1,9 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Anton;src:url(fontes/Anton.ttf)}*{margin:0}body{background:#111}.q{position:relative;width:1080px;height:1920px;overflow:hidden}.q img,.q svg{position:absolute;left:0;top:0}</style><body><div id=o></div><script>
+const seta=(d,f,tx,ty)=>{const n=[-ty,tx],h=[f[0]+tx*50,f[1]+ty*50],a=[f[0]+n[0]*38,f[1]+n[1]*38],b=[f[0]-n[0]*38,f[1]-n[1]*38];let g='';for(const [w,c,j] of [[31,'#0b0b0d',17],[18,'#FFD60A',4]])g+=`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/><path d="M${a}L${h}L${b}Z" fill="${c}" stroke="${c}" stroke-width="${j}" stroke-linejoin="round"/>`;return g};
+const curva=(a,c,b)=>{const dx=b[0]-c[0],dy=b[1]-c[1],l=Math.hypot(dx,dy);return seta(`M${a}Q${c} ${b}`,b,dx/l,dy/l)};
+window.go=(t,m)=>{let g='';
+ if(t=='8.2'){const h=[(m[15][0]+m[19][0])/2+22,m[19][1]];g=[[24,'#0b0b0d'],[13,'#FFD60A']].map(([w,c])=>`<circle cx="${h[0]}" cy="${h[1]}" r="78" fill="none" stroke="${c}" stroke-width="${w}"/>`).join('')+curva([h[0]-330,h[1]+330],[h[0]-120,h[1]+300],[h[0]-62,h[1]+140])}
+ if(t=='A2'||t=='B2'){const f=m[31],b=m[28];g=curva([b[0]-60,f[1]+75],[(b[0]+f[0])/2,f[1]+150],[f[0]+45,f[1]+72])}
+ if(t=='27.27'){const s=m[27],f=m[32];g=curva([s[0]-75,s[1]+95],[(s[0]+f[0])/2,s[1]+150],[f[0]+30,f[1]+125])}
+ if(t=='31.6'){const s=m[27],f=m[32];g=curva([s[0]-75,s[1]+60],[f[0]+140,s[1]-20],[f[0]+30,f[1]+125])}
+ document.getElementById('o').innerHTML=`<div class=q><img src="b${t}.png"><svg width=1080 height=1920>${g}</svg><img src="t${t}.png"></div>`;return Promise.all([...document.images].map(i=>i.decode()))}</script>
