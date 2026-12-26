@@ -46,7 +46,9 @@ L=savgol_filter(np.concatenate([d['L'] for d in D]),5,2,axis=0).astype(np.float3
 sv=lambda x:(lambda x:x*x*(3-2*x))(np.clip(x,0,1));env=lambda n,a,b,i=8,o=10:float(sv((n-a)/i)*sv((b-n)/o))
 # ---------- zoom por passo: (zoom, ancora x, ancora y) ----------
 ZM=[(1.16,640,700),(1.16,560,740),(1.2,640,640),(1.2,640,740),(1.2,600,740),(1.2,600,740),(1.18,600,640),(1.2,560,700),(1.2,640,740),(1.13,600,470),(1.13,600,470)]
+ZOOM=False   # v2: cliente pediu sem zoom
 def cam(n):
+    if not ZOOM:return 1.,0.,0.
     s=passo(n)-1;z,ax,ay=ZM[s];a,b=C[s],C[s+1];e=sv((n-a)/26)*(1 if s==10 else sv((b-1-n)/25));z=1+(z-1)*(e*(.93+.07*np.clip((n-a)/(b-a),0,1)));return z,-(z-1)*ax,-(z-1)*ay
 yy,xx=np.mgrid[:1280,:720].astype(np.float32)
 def dist(l,ix):
@@ -127,14 +129,13 @@ def desenha(n,z,X):
     if s==1:z=seta(z,u(np.linspace((492,548),(572,548),40)),pr(58,74),env(n,56,127,6,8))
     if s==2:z=seta(z,u(bez((520,1112),(430,1136),(350,1112))),pr(143,163),env(n,142,212))
     if s==3:
-        h=(LS[n,15]+LS[n,19])/2+np.array([12,0]);c=u(h)[0];k=env(n,236,288,8,10);z=circulo(z,c,78*(1.35-.35*sv((n-236)/9))+4*np.sin(n/4),k)
-        z=seta(z,bez(c+[-330,330],c+[-120,300],c+[-62,140]),pr(240,253),k)
+        h=(LS[n,15]+LS[n,19])/2+np.array([12,0]);c=u(h)[0];k=env(n,236,288,8,10);z=circulo(z,c,70*(1.35-.35*sv((n-236)/9))+4*np.sin(n/4),k)
     if s==4:
         f,b=med(356,380,31),med(300,316,28);z=seta(z,u(bez((b[0]-34,f[1]+42),((b[0]+f[0])/2,f[1]+84),(f[0]+25,f[1]+40))),pr(324,350),env(n,323,392))
     if s==5:
         a,b=med(440,500,28),med(440,500,27);c=((a[0]+b[0])/2+22,b[1]+8);t=np.radians(np.linspace(8,128,80));z=seta(z,u(np.c_[c[0]+132*np.cos(t),c[1]+88*np.sin(t)]),pr(402,436),env(n,401,508,6,10))
     if s==6:
-        k=env(n,520,575,8,9);z=circulo(z,u(LS[n,25])[0],92*(1.35-.35*sv((n-520)/9))+5*np.sin(n/4),k)
+        k=env(n,520,575,8,9);z=circulo(z,u(LS[n,25])[0],80*(1.35-.35*sv((n-520)/9))+5*np.sin(n/4),k)
     if s==7:
         q=LS[n];hp=(q[23]+q[24])/2;om=(q[11]+q[12])/2;k=env(n,592,655,9,9);c=np.hypot(*(om-hp))
         z=linha(z,u(hp)[0],u(hp-[0,c])[0],k,(255,255,255),9,(26,24));z=linha(z,u(hp)[0],u(om)[0],k,AM)
@@ -148,9 +149,9 @@ def desenha(n,z,X):
     return z
 gy=np.clip((np.arange(1920)-235)/135,0,1);TE=(.16+.84*gy*gy*(3-2*gy)).astype(np.float32)[:,None,None]
 def quadro(n):
-    src=np.ascontiguousarray(F[n]);f=src.astype(np.float32);s=passo(n)-1;g=cv2.GaussianBlur(T['gr'][s].astype(np.float32),(0,0),2)[...,None];f[A:B]=f[A:B]*(1-g)+T['bg']*g
+    src=np.ascontiguousarray(F[n]);f=src.astype(np.float32);s=passo(n)-1;g=cv2.GaussianBlur(T['gr'][s].astype(np.float32),(0,0),2)[...,None];f[A:B]=f[A:B]*(1-g)+T['bg']*g if ZOOM else f[A:B]
     f=corpo(n,f,src);z,tx,ty=cam(n);M=np.float32([[1.5*z,0,1.5*tx],[0,1.5*z,1.5*ty]]);o=cv2.warpAffine(f.astype(np.float32),M,(1080,1920),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE).clip(0,255)
-    b=cv2.GaussianBlur(o,(0,0),1.6);o=(o+.55*(o-b)).clip(0,255)*TE;o=desenha(n,o,lambda p:p*(1.5*z)+np.array([1.5*tx,1.5*ty],np.float32))
+    b=cv2.GaussianBlur(o,(0,0),1.6);o=(o+.55*(o-b)).clip(0,255)*(TE if ZOOM else 1);o=desenha(n,o,lambda p:p*(1.5*z)+np.array([1.5*tx,1.5*ty],np.float32))
     y=int((A-12)*1.5);a=T['alf'][s][...,None].astype(np.float32)/255;h=a.shape[0];o[y:y+h]=o[y:y+h]*(1-a)+T['cam'][s]*a;return (o+.5).clip(0,255).astype(np.uint8)
 if sys.argv[1]=='prova':
     v=[]
