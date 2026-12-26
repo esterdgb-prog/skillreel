@@ -1,0 +1,3 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:2392,height:1500}});await p.goto('file://'+__dirname+'/f.html');
+const S=[['passo10-antes-depois',[['o31.6','ANTES'],['r31.6','DEPOIS','y']],1632],['passos-3-4-9',[['r8.2','PASSO 3','y'],['r11.5','PASSO 4','y'],['r27.27','PASSO 9','y']],2432]];
+for(const [n,c,w] of S){await p.setViewportSize({width:w,height:1510});await p.evaluate(async c=>{o.innerHTML=c.map(([i,t,k])=>`<div class="c ${k||''}">${t}<img src="${i}.png"></div>`).join('');await document.fonts.load('58px Anton');await Promise.all([...document.images].map(i=>i.decode()))},c);await p.screenshot({path:n+'.png'})}await b.close()})()
