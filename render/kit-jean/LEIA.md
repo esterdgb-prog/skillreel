@@ -21,3 +21,5 @@ Em 1080x1920, todo texto fica em **x 50-1027, y 211-1550**; de **y 1118 para bai
 - `ZONA=1 python3 split.py prova cNN x.jpg q q`: prova com a máscara vermelha (`zona.png`) por cima.
 - `python3 zona.py 'pasta/*.png'`: mede textos desenhados quadro a quadro (bocejo, remada baixa).
 Título de cima: tamanho 84, y 221 a 228 (termina perto de y 370); conferir se não cobre o rosto.
+
+O motor virou skill: `.claude/skills/skill-lista` (use o de lá; aqui ficam as configurações de cada vídeo).
