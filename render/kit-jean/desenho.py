@@ -30,13 +30,13 @@ def linha(z,a,b,op,cor,w=13,dash=None):
 JS=r"""const{chromium}=require('playwright');const T=JSON.parse(process.argv[2]),D=process.argv[3];(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:420}});
 const X='<svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#d40d12"/><path d="M25 25l26 26M51 25l-26 26" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>',C='<svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="36" fill="#16c42b"/><path d="M22 40l11 11 22-25" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 await p.goto('file://'+process.cwd()+'/vazio.html');
-for(let i=0;i<T.length;i++){const t=T[i];await p.setContent(`<base href="file://${process.cwd()}/"><style>@font-face{font-family:Anton;src:url(fontes/Anton.ttf)}*{margin:0}body{background:transparent;padding:14px}.c{text-align:center}div{font:${t.s}px/1.14 Anton;color:#fff;-webkit-text-stroke:${Math.round(t.s*.15)}px #0b0b0d;paint-order:stroke fill;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5));white-space:nowrap}small{font-size:46px;display:block}svg{width:.98em;height:.98em;vertical-align:-.17em;margin-right:.14em;-webkit-text-stroke:0}</style><body class="${t.c?'c':''}"><div>${t.h.replace('[x]',X).replace('[v]',C)}</div>`);await p.evaluate(()=>document.fonts.load('80px Anton'));await p.waitForTimeout(60);await p.screenshot({path:`${D}/t${i}.png`,omitBackground:true})}await b.close()})()"""
+for(let i=0;i<T.length;i++){const t=T[i];await p.setContent(`<base href="file://${process.cwd()}/"><style>@font-face{font-family:Anton;src:url(fontes/Anton.ttf)}*{margin:0}body{background:transparent;padding:14px}.c{text-align:center}div{font:${t.s}px/1.14 Anton;color:#fff;-webkit-text-stroke:${Math.round(t.s*.15)}px #0b0b0d;paint-order:stroke fill;filter:drop-shadow(0 5px 0 rgba(0,0,0,.5));white-space:nowrap}small{font-size:46px;display:block}b{font-weight:400;font-size:.55em;display:block}svg{width:.98em;height:.98em;vertical-align:-.17em;margin-right:.14em;-webkit-text-stroke:0}</style><body class="${t.c?'c':''}"><div>${t.h.replace('[x]',X).replace('[v]',C)}</div>`);await p.evaluate(()=>document.fonts.load('80px Anton'));await p.waitForTimeout(60);await p.screenshot({path:`${D}/t${i}.png`,omitBackground:true})}await b.close()})()"""
 def textos(D,T):
     open('vazio.html','w').write('<!doctype html>');open('tx.js','w').write(JS);subprocess.run(['node','tx.js',json.dumps(T),D],check=True)
 def cola(z,png,x,y,k,alt=None):
     """k 0..1 = entrada com pulo"""
     if k<=0:return z
-    e=1+2.9*(k-1)**3+1.9*(k-1)**2;v=png;h,w=v.shape[:2];ax,ay=(w/2 if alt else 0),h/2 if alt else 90
+    e=1+2.9*(k-1)**3+1.9*(k-1)**2;v=png;h,w=v.shape[:2];ax,ay=(w/2 if x<=0 else 0),h/2 if alt else 90
     if k<1:v=cv2.warpAffine(v,np.float32([[e,0,ax*(1-e)],[0,e,ay*(1-e)]]),(w,h))
     x,y=int(x),int(y);h=min(h,1920-y);w=min(w,1080-x);q=v[:h,:w,3:]/255*min(1,k*2);z[y:y+h,x:x+w]=z[y:y+h,x:x+w]*(1-q)+v[:h,:w,:3]*q
     return z
