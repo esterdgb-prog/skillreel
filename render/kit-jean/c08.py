@@ -1,18 +1,44 @@
 from desenho import *
-DIR='k08';SEQ=list(range(0,60,2))+list(range(60,150))+[150]*14+list(range(150,228))+list(range(228,276))+[276]*12+list(range(276,457));GRAD=.5
+import cv2
+DIR='k08';GRAD=.5
+SEQ=list(range(0,6))+[5]*34+list(range(6,48))+[48]*16+list(range(48,84,2))+list(range(84,112))+[112]*16+list(range(112,150))+[150]*16+list(range(150,228))+list(range(228,276))+[276]*12+list(range(276,457))
 O={}
 for i,n in enumerate(SEQ):O.setdefault(n,i)
 o=lambda n:O[n] if n in O else O[n+1]
 AR=[(12,14,118,88),(14,16,88,66),(16,20,66,62)];AL=[(11,13,95,70),(13,15,70,52),(15,19,52,56)]
+VM_,VD_=(38,30,236),(60,205,30)
 def d(k,a,b,c,**w):return dict(det=(k,),em=(a,b),y=(0,1920),cor=c,ref=185,**w)
-CENAS=[[d('a',8,116,'x',ossos=AR,corta=lambda X,Y,L:np.clip((X-L[12][0]+66)/14,0,1)),d('a',122,176,'v',ossos=AR,corta=lambda X,Y,L:np.clip((X-L[12][0]+66)/14,0,1)),d('b',190,246,'x',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('b',256,300,'v',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('c',322,470,'v',ossos=AR+AL)]]
-TX=[('<small>1. OMBROS</small>SOLTOS [x]',84,14,228,-7,o(118),1),('<small>1. OMBROS</small>ENCAIXADOS [v]',84,14,228,o(121),o(174),1),('<small>2. PÉS</small>LONGE DO BANCO [x]',84,14,228,o(186),o(248),1),('<small>2. PÉS</small>PERTO DO BANCO [v]',84,14,228,o(253),o(302),1),('EXECUÇÃO CERTA [v]<small></small>',84,14,228,o(313),999)]
-TX[-1]=('<small></small>EXECUÇÃO CERTA [v]',84,14,228,o(313),999)
+def peito(q):
+    """parte de cima da camiseta branca (peito)"""
+    f=cv2.GaussianBlur(np.clip(q,0,255).astype(np.uint8),(0,0),2).astype(np.float32);mx,mn=f.max(2),f.min(2);v=((mx>135)&((mx-mn)/(mx+1)<.2)).astype(np.uint8);v[:640]=0;v[1160:]=0;v[:,:330]=0
+    v=cv2.morphologyEx(v,cv2.MORPH_OPEN,np.ones((13,13),np.uint8));k,c,t,_=cv2.connectedComponentsWithStats(v)
+    if k<2:return v.astype(np.float32)
+    v=cv2.morphologyEx((c==1+t[1:,4].argmax()).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((41,41),np.uint8));Y,X=np.nonzero(v);s=X*.86+Y*.5;a,b=np.percentile(s,1),np.percentile(s,99);G,H=np.mgrid[:v.shape[0],:1080].astype(np.float32);u=(H*.86+G*.5-a)/(b-a)
+    return (cv2.GaussianBlur(v.astype(np.float32),(0,0),1.5)*np.clip((.60-u)/.16,0,1)).astype(np.float32)
+CT=lambda X,Y,L:np.clip((X-L[12][0]+66)/14,0,1)
+CENAS=[[dict(em=(0,15),y=(0,1920),cor='x',ref=205,propria=peito),dict(em=(24,92),y=(0,1920),cor='v',ref=205,propria=peito),d('a',98,122,'x',ossos=AR,corta=CT),d('a',126,176,'v',ossos=AR,corta=CT),d('b',190,246,'x',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('b',256,300,'v',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('c',322,470,'v',ossos=AR+AL)]]
+A1,A2,B1,B2=o(14),o(24),o(90),o(98);C1,C2=o(122),o(126)
+TX=[('<small>1. PEITO</small>SEM ESTUFAR [x]',84,14,228,-7,A1,1),('<small>1. PEITO</small>ESTUFADO [v]',84,14,228,A2,B1,1),('<small>2. COTOVELOS</small>ABERTOS [x]',84,14,228,B2,C1,1),('<small>2. COTOVELOS</small>PRA FRENTE [v]',84,14,228,C2,o(174),1),('<small>3. PÉS</small>LONGE DO BANCO [x]',84,14,228,o(186),o(248),1),('<small>3. PÉS</small>PERTO DO BANCO [v]',84,14,228,o(253),o(302),1),('<small></small>EXECUÇÃO PERFEITA [v]',84,14,228,o(313),999),
+('<small></small>COLUNA RETA [x]',68,-55,1330,-7,A1,1),('<small></small>COLUNA LEVEMENTE CURVADA [v]',68,-55,1330,A2+4,B1,1)]
+def faixa(z,p,cor,op):
+    y=z.copy()
+    for w,c,k in((32,PT,.45),(24,BR,1.),(12,cor,1.)):m=nv();trilha(m,p,w);y=comp(y,[(m,c)],k)
+    for q in(p[0],p[-1]):
+        for r,c in((19,BR),(12,cor)):m=nv();cv2.circle(m,tuple(I(q).tolist()),r*16,255,-1,cv2.LINE_AA,4);y=comp(y,[(m,c)],1.)
+    return z+(y-z)*op
+import json,os
+LA=np.load('k08/da.npz')['L'][...,:2].astype(np.float32)
+from scipy.ndimage import gaussian_filter1d as gf
+LA=gf(LA,3,axis=0)
+def coluna(z,n,i):
+    L=LA[n];a,b=L[12]+[-5,45],L[24]+[-10,15];v=b-a;q=np.array([v[1],-v[0]])/np.hypot(*v)      # q aponta para o peito
+    if i<A1:return faixa(z,np.linspace(a,b,60),VM_,float(min(sv((i-4)/8),1-sv((i-A1+8)/8))))
+    k=float(min(sv((i-A2)/8),1-sv((i-B1+8)/8)));c=float(sv((n-14)/26))
+    z=faixa(z,bez(a,(a+b)/2+q*100*c,b),VD_,k);m=a+v*.42+q*170;return seta(z,np.linspace(m,m+q*110,30),float(sv((i-A2-4)/16)),k)
 def desenha(z,i,n,h):
-    a,b=o(130),o(176);k=float(min(sv((i-a)/8),1-sv((i-b+8)/8)))
-    if k>0 and n<180:
-        L=[m for m in h if m.h['det']==('a',)][-1:]
-        if L:c=L[0].L[n-L[0].a][12];z=seta(z,bez(c+[150,-150],c+[185,-20],c+[125,75]),float(sv((i-a)/18)),k)
+    if i<A1 or A2<=i<B1:return coluna(z,n,i)
+    if C2+4<=i<o(174):
+        k=float(min(sv((i-C2-4)/8),1-sv((i-o(174)+8)/8)));e=LA[150][14]+[95,-10];return seta(z,bez(e,e+[75,-35],e+[160,10]),float(sv((i-C2-4)/18)),k)
     a,b=o(246),o(300);k=float(min(sv((i-a)/8),1-sv((i-b+8)/8)))
     if k>0:z=seta(z,bez((960,1790),(850,1835),(730,1790)),float(sv((i-a)/16)),k)
     return z
