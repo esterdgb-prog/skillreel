@@ -1,5 +1,5 @@
 """render.py prova <jpg> n n | lupa <jpg> x y w h n n | parte <k>   (n = quadro do video original)"""
-import sys,subprocess,cv2,numpy as np;cv2.setNumThreads(1)
+import os,sys,subprocess,cv2,numpy as np;cv2.setNumThreads(1)
 F=np.load('F.npy',mmap_mode='r');N=len(F);VM,VD=(38,30,236),(70,190,25)
 PAUSA={77:14,503:14,570:12,598:16}   # segura o "certo" para dar tempo de ler
 SEQ=[n for n in range(N) for _ in range(1+PAUSA.get(n,0))]
@@ -24,12 +24,12 @@ def corpo(n):
         if n in(*range(514,520),*range(542,551),*range(571,579)):   # tenis borrado no passo: mancha escura inteira ligada ao pe
             q,lb=cv2.connectedComponents(((L<98)&(yy>560)&(yy<1130)&(pl<1)).astype(np.uint8));t=np.maximum(t,np.isin(lb,[j for j in np.unique(lb[t>0]) if j]).astype(np.float32))
         t=maior(cv2.morphologyEx(cv2.morphologyEx(t,cv2.MORPH_OPEN,K(9)),cv2.MORPH_CLOSE,K(21))*(1-(k>.5)),3000)
-        s=sv((n-541)/3);cor=[p+(q-p)*s for p,q in zip(VM,VD)];e=.84*sv((n-507)/6);f=pinta(pinta(f,k,cor,e,175.),t,cor,e,70.)
+        s=sv((n-541)/3);cor=[p+(q-p)*s for p,q in zip(VM,VD)];e=.84*sv((n-507)/6);f=pinta(f,k,cor,e,175.);f=f if os.environ.get('TENIS')=='0' else pinta(f,t,cor,e,70.)   # TENIS=0: passo 6 sem pintar o tenis
     if n>=608:   # pernas no agachamento final
-        m=classe(n);h=cv2.cvtColor(f,cv2.COLOR_BGR2HSV).astype(np.int16);v=(h[...,1]>120)&((h[...,0]<8)|(h[...,0]>170));e=.84*sv((n-612)/11)
+        m=classe(n);h=cv2.cvtColor(f,cv2.COLOR_BGR2HSV).astype(np.int16);v=(h[...,1]>120)&((h[...,0]<8)|(h[...,0]>170));e=.84*sv((n-612)/4)
         m1=np.maximum.reduce([classe(j)[1] for j in(n-1,n,min(n+1,N-1))]);sh=(np.clip((m1-.35)/.3,0,1)*(~v)*(h[...,1]<85)*((f[...,0].astype(np.int16)-f[...,2])<8)*(cv2.GaussianBlur(f.max(2),(0,0),2)<150)*(yy>1080)*(yy<1500)).astype(np.float32);sh=cv2.morphologyEx(cv2.morphologyEx(sh,cv2.MORPH_OPEN,K(9)),cv2.MORPH_CLOSE,K(15));sh=maior(sh*(xx<700),900)
         y0=np.nonzero((sh>.5).sum(1)>20)[0];y0=int(y0[0]) if len(y0) else 1200;pl=np.clip((m[0]-.35)/.3,0,1);c,lb,st,ce=cv2.connectedComponentsWithStats((pl>.5).astype(np.uint8));ok=[i for i in range(1,c) if st[i,4]>1200 and st[i,1]>y0-10 and ce[i][0]<680];pl=pl*cv2.dilate(np.isin(lb,ok or [-1]).astype(np.uint8),K(5))
-        f=pinta(pinta(f,pl,VD,e,175.),sh,VD,e,105.)
+        f=pinta(f,pl,VD,e,175.)   # so a pele: bermuda e tenis sem cor (pedido do cliente); sh serve so para achar a perna
     return f
 _c={}
 def quadro(i):
