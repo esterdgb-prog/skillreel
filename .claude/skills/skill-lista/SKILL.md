@@ -25,6 +25,7 @@ explica a correção, sem mexer no que ele fez.
 | rosto e pescoço | **nunca** podem ter cor, nem em um quadro. É o erro que ele mais nota |
 | articulações | pontos amarelos leves ligados por linha (`articulacoes`): ombro-cotovelo-mão, quadril-joelho-tornozelo |
 | tela dividida com vários ajustes | **todos os itens escritos do primeiro ao último quadro** (`lista`), ❌ em cima e ✅ embaixo; os desenhos entram um por vez, na ordem da lista |
+| linha que dobra (coluna, quadril) | já nasce do tamanho inteiro, **da coluna até o glúteo**, e dobra junto com o corpo; nunca começa curta e cresce. Interpolar ângulo e comprimento (`corda` em `exemplos/legpress.py`), com a ponta sempre dentro do corpo |
 | seta sobrando | se um círculo ou linha já mostra o ponto, não ponha seta junto |
 
 Vocabulário já corrigido por ele: "pés na linha da barra" (não "um pouco à frente"), "barra longe do corpo / próxima à perna",

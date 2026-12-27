@@ -1,10 +1,16 @@
 from legpress_base import *
 from biceps import traco,junta,SUAVE
 from scipy.interpolate import CubicSpline,PchipInterpolator
-# pontos marcados à mão por quadro do original e interpolados
-C0=np.float32([(259,566),(384,713),(501,812),(611,804),(667,708),(650,605)]);C1=np.float32([(259,566),(372,702),(484,797),(592,790),(656,700),(648,592)])
-RT=np.linspace((259,566),(572,842),6);QS=PchipInterpolator([0,88,138,180,238,276],np.stack([RT,RT,C0,C1,RT,RT]))
-QR=np.float32([(238,1518),(557,1799)])
+# linha coluna + glúteo: formas marcadas à mão; entre elas a linha dobra como uma corda (ângulo e comprimento interpolados, não os pontos)
+N0=[(259,566),(352,653),(445,737),(535,808),(615,842),(692,818)]
+C0=[(259,566),(384,713),(501,812),(611,804),(664,715),(658,628)];C1=[(259,566),(372,702),(484,797),(592,790),(652,705),(655,615)]
+M0=[(259,566),(368,682),(470,782),(572,828),(648,788),(674,712)]
+def corda(P):
+    P=np.float32(P);s=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))];p=CubicSpline(s,P)(np.linspace(0,s[-1],400));d=np.diff(p,axis=0);L=np.hypot(*d.T).sum();a=np.unwrap(np.arctan2(d[:,1],d[:,0]));return np.r_[a,L]
+_n,_m,_a,_b=map(corda,(N0,M0,C0,C1));QS=PchipInterpolator([0,82,113,138,180,200,218,238,262,276],np.stack([_n,_n,_m,_a,_b,_b*.9+_a*.1,_a*.7+_m*.3,_m*.55+_n*.45,_n,_n]))
+def linhaq(n,o=(259,566)):
+    q=QS(n);d=np.stack([np.cos(q[:-1]),np.sin(q[:-1])],1)*q[-1]/399;return np.float32(np.r_[[[0,0]],np.cumsum(d,0)][::4]+o)
+QR=linhaq(0,(238,1518))
 JN=[276,310,330,350,370,394,420,440,460,480,512]
 JX=dict(cj1=[(430,300),(470,322),(478,350),(488,377),(489,410),(480,443),(476,442),(488,376),(465,328),(434,302),(436,295)],cj2=[(690,305),(676,330),(660,352),(650,377),(642,412),(641,454),(637,446),(640,376),(682,330),(695,306),(700,303)],
 ct1=[(425,-80),(430,-15),(443,50),(450,92),(452,122),(452,150),(450,155),(448,90),(434,10),(425,-60),(424,-90)],ct2=[(735,-80),(724,-15),(722,45),(722,88),(720,115),(716,140),(718,145),(722,80),(727,5),(738,-60),(738,-90)],
@@ -31,7 +37,7 @@ def metade(z,y0,y1,f):
 def desenha(z,i,n,h):
     if n<276:
         k=float(min(sv((i-7)/8),1-sv((i-C+9)/8)))
-        if k>0:z=faixa(z,curva(np.float32(QS(n))),(38,30,236),k);z=faixa(z,np.linspace(*QR,60),(60,205,30),k)
+        if k>0:z=faixa(z,linhaq(n),(38,30,236),k);z=faixa(z,QR,(60,205,30),k)
         k=min(sv((n-84)/12),1-sv((n-200)/12));return seta(z,bez((905,900),(905,770),(765,690)),float(sv((n-84)/40)),k)
     k=float(sv((i-C-5)/8));J={q:np.float32(f(n)) for q,f in JF.items()}
     if k>0:
