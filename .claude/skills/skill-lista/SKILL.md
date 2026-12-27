@@ -38,6 +38,7 @@ Vocabulário já corrigido por ele: "pés na linha da barra" (não "um pouco à 
 - Texto que você inventou (em geral o do ❌, quando ele só passa o do ✅) deve ser **listado na entrega** para o Jean conferir.
 - Vários links de uma vez: faça todos, em paralelo, e entregue em sequência só os vídeos, com `FINAL-NN-nome.mp4`; ajuste vira `-ajustado`, `-ajustado-2`, com o mesmo número.
 - Ele fala português e não é técnico: resposta curta, em tabela, sem termos de código. Você mede volume, mas não ouve: diga isso quando houver voz.
+- **Legenda do Instagram** (quando ele pedir): primeira linha sempre `Siga @jeanoliveiratreinador`, só o S maiúsculo; **sem hashtags**; última linha é um convite para clicar no **link da bio**. No meio, gancho curto e os mesmos pontos do vídeo. Modelos: `render/legendas-instagram.txt`.
 - O repositório é **público**: não grave links do Drive nem brutos nele.
 
 ## Fluxo
