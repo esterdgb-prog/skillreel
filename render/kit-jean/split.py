@@ -24,7 +24,7 @@ class M:
         if 'propria' in h:m=h['propria'](f[y0:y1]);m=cv2.ximgproc.guidedFilter(np.clip(f[y0:y1],0,255).astype(np.uint8),m,5,40);return np.clip((m-.06)*1.12,0,1)
         c=cv2.resize(s.C[n-s.a],(s.s,s.s),interpolation=cv2.INTER_LINEAR).astype(np.float32)/255;b=min(s.y0+s.s,y1);r=min(1080,x0+s.s);m[s.y0:b,x0:r]=c[:b-s.y0,:r-x0]
         m=m[y0:y1];q=f[y0:y1];mx,mn=q.max(2),q.min(2);sat=np.clip((( mx-mn)/(mx+1)-.13)/.1,0,1)*(q[...,2]>=mx-3)*np.clip((h.get('satmax',9)-(mx-mn)/(mx+1))/.05,0,1)
-        g=cv2.morphologyEx(np.clip((m-.12)/.3,0,1),cv2.MORPH_CLOSE,np.ones((h.get('fecha',25),)*2,np.uint8));m=np.maximum(np.clip((m-.3)/.35,0,1),g*sat)*np.clip(sat*1.5,0,1)
+        g=cv2.morphologyEx(np.clip((m-.12)/.3,0,1),cv2.MORPH_CLOSE,np.ones((h.get('fecha',25),)*2,np.uint8));m1=np.clip((m-.3)/.35,0,1);m=np.maximum(np.clip((m-.3)/.35,0,1),g*sat)*np.clip(sat*1.5,0,1)
         Y,X=np.mgrid[y0:y1,0:1080].astype(np.float32)
         if 'ossos' in h:
             d=np.full(m.shape,9e9,np.float32);P=s.L[n-s.a]
@@ -36,6 +36,11 @@ class M:
             for i,j,r0 in h['fora']:v=P[j]-P[i];t=((X-P[i,0])*v[0]+(Y-P[i,1])*v[1])/(v@v+1);u=np.clip(t,0,1.15);d=np.minimum(d,np.hypot(X-P[i,0]-u*v[0],Y-P[i,1]-u*v[1])/r0)
             m=m*np.clip((d-1)/.15,0,1)
         if 'cara' in h:c=P[[0,7,8]].mean(0);m=m*np.clip((np.hypot(X-c[0],Y-c[1])-h['cara'])/14,0,1)
+        if 'claro' in h:  # braço acima do cotovelo: vale só a detecção (sem núcleo, saturação nem recorte do rosto)
+            P=s.L[n-s.a]
+            fr=1.
+            for c,r in((P[[0,7,8]].mean(0),46),(P[[9,10]].mean(0)+[-4,20],44)):fr=fr*np.clip((np.hypot(X-c[0],Y-c[1])-r)/7,0,1).astype(np.float32)
+            for o,e,d in h['claro']:w=np.clip((Y-P[e,1]+25)/40,0,1)*np.clip((P[o,1]+90-Y)/30,0,1)*np.clip(d*(X-P[o,0])/20+(2.5 if d>0 else 1.2),0,1);m=(m*(1-w)+m1*fr*w).astype(np.float32)
         if 'zona' in h:m=m*h['zona'](X,Y,n)
         if 'corta' in h:m=m*h['corta'](X,Y,s.L[n-s.a])
         m=cv2.ximgproc.guidedFilter(np.clip(q,0,255).astype(np.uint8),cv2.GaussianBlur(m,(0,0),1.2),5,40);return np.clip((m-.06)*1.12,0,1)
@@ -63,7 +68,7 @@ def quadro(i):
     for h,m in ms:
         a=ALF[id(h)][i];y0,y1=h.h['y']
         if a>0:
-            q=z[y0:y1];L=(q@LW/h.ref)[...,None];p=np.clip(h.cor*np.clip(L,0,1)**.85+(255-h.cor)*np.clip(L-.82,0,.4)*.55,0,255);w=(m*a*.86)[...,None];z[y0:y1]=q*(1-w)+p*w
+            q=z[y0:y1];L=(q@LW/h.ref)[...,None];p=np.clip(h.cor*np.clip(L,0,1)**.85+(255-h.cor)*np.clip(L-.82,0,.4)*.55,0,255);w=(m*a*getattr(G,'FORCA',.86))[...,None];z[y0:y1]=q*(1-w)+p*w
     if getattr(G,'GRAD',0):
         g=max([min(1,(i-t[4]+1)/6,(t[5]-i)/4) for t in G.TX if t[3]<300 and t[4]<=i<t[5]]+[0]);z[:600]*=1-G.GRAD*g*GR
     z=G.desenha(z,i,n,[h for h,_ in ms])
@@ -73,7 +78,7 @@ def quadro(i):
     if modo=='prova' and os.environ.get('ZONA'):q=cv2.imread('zona.png',-1).astype(np.float32);k=q[...,3:]/255;z=z*(1-k)+q[...,:3]*k   # zona segura do Instagram
     return np.clip(z+.5,0,255).astype(np.uint8)
 if modo=='prova':
-    r=[cv2.resize(quadro(int(k)),(400,711),interpolation=cv2.INTER_AREA) for k in sys.argv[4:]];c=6;r+=[r[0]*0]*(-len(r)%c);cv2.imwrite(sys.argv[3],np.vstack([np.hstack(r[j:j+c]) for j in range(0,len(r),c)]));print(len(SEQ))
+    TM=(1080,1920) if os.environ.get('GRANDE') else (400,711);r=[cv2.resize(quadro(int(k)),TM,interpolation=cv2.INTER_AREA) for k in sys.argv[4:]];c=6;r+=[r[0]*0]*(-len(r)%c);cv2.imwrite(sys.argv[3],np.vstack([np.hstack(r[j:j+c]) for j in range(0,len(r),c)]));print(len(SEQ))
 else:
     k=int(sys.argv[3]);e=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','bgr24','-s','1080x1920','-r','30','-i','-','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv420p','-c:v','libx264','-threads','1','-preset','ultrafast','-qp','6',f'{D}/p{k}.mp4'],stdin=subprocess.PIPE);u=v=None
     for i in np.array_split(np.arange(len(SEQ)),4)[k]:e.stdin.write(quadro(int(i)).tobytes())

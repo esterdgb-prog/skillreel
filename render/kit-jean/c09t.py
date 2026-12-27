@@ -1,7 +1,7 @@
 from desenho import *
 DIR='k09t';BR_=[(12,14,78,60),(14,16,60,46),(16,20,46,50),(11,13,78,60),(13,15,60,46),(15,19,46,50)]
 # em cima = errado, embaixo = certo (confirmado pelo cliente). 3 erros / 3 acertos, um por vez
-CENAS=[[dict(det=('a',),y=(0,1019),cor='x',ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64),dict(det=('b',),y=(1021,1920),cor='v',ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64)]]
+CENAS=[[dict(det=('a',),y=(0,1019),cor='x',ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64),dict(det=('b',),y=(1021,1920),cor='v',ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64,claro=((11,13,1),(12,14,-1)))]]
 SEQ=list(range(0,28))+[28]*38+list(range(28,60))+[60]*34+list(range(60,97))+[97]*38+list(range(97,138))
 S1=28+38+10;S2=28+38+32+34+10;N=len(SEQ)
 # os 3 erros e os 3 acertos ficam escritos do primeiro ao último quadro (pedido do cliente)

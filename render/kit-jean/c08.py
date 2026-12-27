@@ -16,7 +16,19 @@ def peito(q):
     v=cv2.morphologyEx((c==1+t[1:,4].argmax()).astype(np.uint8),cv2.MORPH_CLOSE,np.ones((41,41),np.uint8));Y,X=np.nonzero(v);s=X*.86+Y*.5;a,b=np.percentile(s,1),np.percentile(s,99);G,H=np.mgrid[:v.shape[0],:1080].astype(np.float32);u=(H*.86+G*.5-a)/(b-a)
     return (cv2.GaussianBlur(v.astype(np.float32),(0,0),1.5)*np.clip((.60-u)/.16,0,1)).astype(np.float32)
 CT=lambda X,Y,L:np.clip((X-L[12][0]+66)/14,0,1)
-CENAS=[[dict(em=(0,15),y=(0,1920),cor='x',ref=205,propria=peito),dict(em=(24,92),y=(0,1920),cor='v',ref=205,propria=peito),d('a',98,122,'x',ossos=AR,corta=CT),d('a',126,176,'v',ossos=AR,corta=CT),d('b',190,246,'x',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('b',256,300,'v',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('c',322,470,'v',ossos=AR+AL)]]
+# cena final: borda do braço que passa na frente do rosto, marcada à mão (x em y=850,900,950,1000,1050); à esquerda dela não pinta
+from scipy.interpolate import PchipInterpolator
+FORCA=.47
+BB={318:(288,285,298,312,336),326:(275,272,283,302,329),334:(271,266,272,295,327),342:(278,263,258,262,299),348:(287,278,262,253,253),354:(282,280,273,255,242),360:(332,298,292,277,250),366:(325,310,290,277,246),372:(325,318,310,268,245),378:(312,287,274,263,241),384:(248,242,234,222,211),390:(219,215,223,236,240),396:(252,263,262,261,259),402:(293,302,302,292,287),410:(295,295,303,306,306),418:(349,338,330,324,313),424:(373,370,359,342,317),430:(432,386,380,365,319),436:(444,444,394,382,311),442:(356,350,333,317,298),448:(272,277,281,285,282),456:(266,274,277,268,260)}
+BF=PchipInterpolator(list(BB),np.float32(list(BB.values())))
+def pescoco(X,Y,n):
+    """passo 2: nada de cor à esquerda da alça da camiseta"""
+    dy=np.interp(n,(99,106,112,160,168,175),(0,14,4,0,10,6));e=np.interp(Y[:,0]-dy,(700,830,850,875,890,910,935),(418,424,430,427,416,404,398)).astype(np.float32)
+    return np.clip((X-e[:,None]+1)/6,0,1)
+def rosto(X,Y,n):
+    v=BF(min(n,456));e=np.interp(Y[:,0],(850,900,950,1000,1050,1100,1125),(*v,v[-1]-18,-99.)).astype(np.float32);e[Y[:,0]<780]=-99
+    return np.clip((X-e[:,None]+4)/7,0,1)
+CENAS=[[dict(em=(0,15),y=(0,1920),cor='x',ref=205,propria=peito),dict(em=(24,92),y=(0,1920),cor='v',ref=205,propria=peito),d('a',98,122,'x',ossos=AR,corta=CT,zona=pescoco),d('a',126,176,'v',ossos=[(12,14,185,170),(14,16,170,150),(16,20,120,100)],corta=CT,zona=pescoco),d('b',190,246,'x',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('b',256,300,'v',zona=lambda X,Y,n:np.clip((X-330)/20,0,1)),d('c',322,470,'v',ossos=AR+AL,zona=rosto)]]
 A1,A2,B1,B2=o(14),o(24),o(90),o(98);C1,C2=o(122),o(126)
 TX=[('<small>1. PEITO</small>SEM ESTUFAR [x]',84,14,228,-7,A1,1),('<small>1. PEITO</small>ESTUFADO [v]',84,14,228,A2,B1,1),('<small>2. COTOVELOS</small>ABERTOS [x]',84,14,228,B2,C1,1),('<small>2. COTOVELOS</small>PRA FRENTE [v]',84,14,228,C2,o(174),1),('<small>3. PÉS</small>LONGE DO BANCO [x]',84,14,228,o(186),o(248),1),('<small>3. PÉS</small>PERTO DO BANCO [v]',84,14,228,o(253),o(302),1),('<small></small>EXECUÇÃO PERFEITA [v]',84,14,228,o(313),999),
 ('<small></small>COLUNA RETA [x]',68,-55,1330,-7,A1,1),('<small></small>COLUNA LEVEMENTE CURVADA [v]',68,-55,1330,A2+4,B1,1)]
