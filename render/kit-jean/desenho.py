@@ -38,5 +38,5 @@ def cola(z,png,x,y,k,alt=None):
     if k<=0:return z
     e=1+2.9*(k-1)**3+1.9*(k-1)**2;v=png;h,w=v.shape[:2];ax,ay=(w/2 if x<=0 else 0),h/2 if alt else 90
     if k<1:v=cv2.warpAffine(v,np.float32([[e,0,ax*(1-e)],[0,e,ay*(1-e)]]),(w,h))
-    x,y=int(x),int(y);h=min(h,1920-y);w=min(w,1080-x);q=v[:h,:w,3:]/255*min(1,k*2);z[y:y+h,x:x+w]=z[y:y+h,x:x+w]*(1-q)+v[:h,:w,:3]*q
+    x,y=int(x),int(y);v=v[:,max(0,-x):];w-=max(0,-x);x=max(0,x);h=min(h,1920-y);w=min(w,1080-x);q=v[:h,:w,3:]/255*min(1,k*2);z[y:y+h,x:x+w]=z[y:y+h,x:x+w]*(1-q)+v[:h,:w,:3]*q
     return z

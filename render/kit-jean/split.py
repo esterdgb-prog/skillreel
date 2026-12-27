@@ -1,4 +1,5 @@
 """split.py textos <cfg> | prova <cfg> <jpg> q q.. (quadros de saída) | parte <cfg> <k 0-3>"""
+import os
 import sys,cv2,subprocess,importlib,numpy as np
 from scipy.ndimage import gaussian_filter1d as gf
 from desenho import *
@@ -10,7 +11,7 @@ class M:
     def __init__(s,h):
         if 'det' not in h:s.h=h;s.a,s.b=s.lo,s.hi=h['em'];s.C=s.L=None;s.cor=VM if h['cor']=='x' else VD;s.ref=h['ref'];s.p=lambda n:1.;return
         zs=[np.load(f'{D}/d{k}.npz') for k in h['det']];s.h=h;s.C=np.concatenate([z['C'][:,0] for z in zs]);s.x0,s.y0,s.s,s.a,_=zs[0]['b'];s.b=s.a+len(s.C);L=np.concatenate([z['L'] for z in zs])[...,:2].astype(np.float32)
-        ru=np.isnan(L[:,0,0]);ok=np.nonzero(~ru)[0]
+        ru=np.isnan(L[:,0,0]) if L.ndim==3 else np.zeros(len(L),bool);ok=np.nonzero(~ru)[0]
         if len(ok) and ru.any():L[ru]=L[ok[np.abs(np.nonzero(ru)[0][:,None]-ok[None]).argmin(1)]]
         s.lo,s.hi=h.get('em',(s.a,s.b))
         s.L=gf(L,1.6,axis=0) if len(L) and not np.isnan(L).any() else L;s.cor=VM if h['cor']=='x' else VD;s.ref=h.get('ref',172)
@@ -48,7 +49,7 @@ def base(n):
         if len(Z)>2:Z.clear()
         Z[n]=(f,o)
     return Z[n]
-GR=np.clip(1-np.abs(np.arange(600)-250)/340,0,1)[:,None,None].astype(np.float32)**.7;SEQ=G.SEQ;OUT={}
+GR=np.clip(1-np.abs(np.arange(600)-290)/310,0,1)[:,None,None].astype(np.float32)**.7;SEQ=G.SEQ;OUT={}
 for i,n in enumerate(SEQ):OUT.setdefault(n,i)
 PNG=[cv2.imread(f'{D}/t{i}.png',-1).astype(np.float32) for i in range(len(G.TX))] if modo!='textos' else []
 ALF={}
@@ -64,11 +65,12 @@ def quadro(i):
         if a>0:
             q=z[y0:y1];L=(q@LW/h.ref)[...,None];p=np.clip(h.cor*np.clip(L,0,1)**.85+(255-h.cor)*np.clip(L-.82,0,.4)*.55,0,255);w=(m*a*.86)[...,None];z[y0:y1]=q*(1-w)+p*w
     if getattr(G,'GRAD',0):
-        g=max([min(1,(i-t[4]+1)/6,(t[5]-i)/4) for t in G.TX if t[3]<200 and t[4]<=i<t[5]]+[0]);z[:600]*=1-G.GRAD*g*GR
+        g=max([min(1,(i-t[4]+1)/6,(t[5]-i)/4) for t in G.TX if t[3]<300 and t[4]<=i<t[5]]+[0]);z[:600]*=1-G.GRAD*g*GR
     z=G.desenha(z,i,n,[h for h,_ in ms])
     for t,png in zip(G.TX,PNG):
         a,b=t[4],t[5]
         if a<=i<b:z=cola(z,png,t[2]-14,t[3]-14,min(1,(i-a+1)/7)*(min(1,(b-i)/4) if t[6:] else 1))
+    if modo=='prova' and os.environ.get('ZONA'):q=cv2.imread('zona.png',-1).astype(np.float32);k=q[...,3:]/255;z=z*(1-k)+q[...,:3]*k   # zona segura do Instagram
     return np.clip(z+.5,0,255).astype(np.uint8)
 if modo=='prova':
     r=[cv2.resize(quadro(int(k)),(400,711),interpolation=cv2.INTER_AREA) for k in sys.argv[4:]];c=6;r+=[r[0]*0]*(-len(r)%c);cv2.imwrite(sys.argv[3],np.vstack([np.hstack(r[j:j+c]) for j in range(0,len(r),c)]));print(len(SEQ))

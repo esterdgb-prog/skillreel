@@ -11,7 +11,7 @@ RM=[(0,0),(14,0),(20,1),(70,1)];CENAS.append([dict(det=('h0',),y=(0,951),cor='x'
 P1,P2=134,265
 SEQ=list(range(0,56))+[56]*14+list(range(67,P1,2))+[P1]*24+list(range(P1,198,2))+list(range(198,P2))+[P2]*18+list(range(P2,328))
 S2=70
-TX=[('[x] HALTER<br>PRA FRENTE',62,22,48,4,S2),('[v] HALTER<br>PRO QUADRIL',62,22,1005,10,S2),('[x] PUXAR<br>NO PEITO',62,22,48,S2+3,999),('[v] PUXAR<br>NO QUADRIL',62,22,1005,S2+9,999)]
+TX=[('[x] HALTER<br>PRA FRENTE',62,62,800,4,S2),('[v] HALTER<br>PRO QUADRIL',62,62,1005,10,S2),('[x] PUXAR<br>NO PEITO',62,62,216,S2+3,999),('[v] PUXAR<br>NO QUADRIL',62,62,1005,S2+9,999)]
 def desenha(z,i,n,h):
     if n<67:
         k=1-sv((i-64)/5);p=float(sv((n-8)/30));z=seta(z,bez((420,770),(620,800),(800,690))[::1],p,k);z=seta(z,bez((560,1722),(400,1740),(250,1610)),p,k);return z

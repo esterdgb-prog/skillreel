@@ -6,7 +6,7 @@ CENAS=[[dict(det=('a0',),y=(0,983),cor='x',zona=z1,p=R1,fecha=95,ref=185),dict(d
 P1,P2=138,394
 SEQ=list(range(0,P1,2))+[P1]*28+list(range(P1,276,2))+list(range(276,P2,2))+[P2]*28+list(range(P2,512,2))
 C=SEQ.index(276)
-TX=[('QUADRIL SAI DO BANCO',74,354,104,5,C),('QUADRIL APOIADO',74,358,1088,12,C),('JOELHOS<br>PRA<br>DENTRO',78,40,318,C+4,999),('JOELHOS<br>NA LINHA<br>DO PÉ',78,40,1286,C+10,999)]
+TX=[('QUADRIL SAI<br>DO BANCO',74,62,318,5,C),('QUADRIL APOIADO',74,358,1088,12,C),('JOELHOS<br>PRA<br>DENTRO',78,62,318,C+4,999),('JOELHOS<br>NA LINHA<br>DO PÉ',78,62,1276,C+10,999)]
 def desenha(z,i,n,h):
     if n<276:
         k=min(sv((n-84)/12),1-sv((n-200)/12));z=seta(z,bez((800,905),(790,800),(672,745)),float(sv((n-84)/40)),k)

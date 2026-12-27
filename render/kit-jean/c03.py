@@ -5,7 +5,7 @@ def PESC(X,Y,L):   # corta acima do ombro e tira a tinta do pescoço (faixa curt
     return (1-(1-c((Y-(y-58))/22))*c((190-d)/12))*(1-c((d-38)/14)*c((y-14-Y)/10)*perto)*(1-c((d-14)/10)*c((y-36-Y)/8)*perto)
 CENAS=[[dict(det=('a0','a1'),y=(0,979),cor='v',ossos=BR_,corta=PESC),dict(det=('b0','b1'),y=(979,1920),cor='x',ossos=BR_,corta=PESC)]]
 PK=88;SEQ=list(range(0,PK))+[PK]*28+list(range(PK,178))
-TX=[('COTOVELO<br>PARADO',78,40,318,5,999),('COTOVELO<br>PRA FRENTE',74,34,1252,12,999)]
+TX=[('COTOVELO<br>PARADO',78,58,318,5,999),('COTOVELO<br>PRA FRENTE',74,58,1252,12,999)]
 def desenha(z,i,n,h):
     k=min(sv((n-34)/16),1-sv((n-122)/12))
     if k>0:

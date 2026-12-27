@@ -14,3 +14,10 @@ c03 bíceps (c03j = com as articulações amarelas; `SUAVE` é a opacidade) · c
 - `falado.py`: pintura da legging azul por cor (sem segmentação) e linha do tronco. `voz.sh <dir>` gera `voz.wav` em −14 LUFS, que o `montar.sh` junta sozinho.
 - `TAPA=tx,ty` no `base.py det` esconde uma região, para as articulações não pularem para a outra pessoa em cena.
 - Em `split.py`: `fora=[(i,j,raio)]` tira braços e mãos da pintura das pernas; `GRAD` escurece o topo atrás do texto.
+
+## Zona segura do Instagram (regra fixa, imagem do cliente)
+Em 1080x1920, todo texto fica em **x 50-1027, y 211-1550**; de **y 1118 para baixo, x até 919** (botões da direita). Desenhos podem passar, texto não.
+- `python3 medir.py cNN ...`: mede a caixa de cada texto e avisa FORA.
+- `ZONA=1 python3 split.py prova cNN x.jpg q q`: prova com a máscara vermelha (`zona.png`) por cima.
+- `python3 zona.py 'pasta/*.png'`: mede textos desenhados quadro a quadro (bocejo, remada baixa).
+Título de cima: tamanho 84, y 221 a 228 (termina perto de y 370); conferir se não cobre o rosto.

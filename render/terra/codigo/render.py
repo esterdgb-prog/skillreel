@@ -6,7 +6,7 @@ SEQ=[n for n in range(N) for _ in range(1+PAUSA.get(n,0))]
 TX=[(0,92,133),(1,134,169),(2,192,258),(3,259,282),(4,287,329),(5,330,339),(6,344,383),(7,384,397),(8,408,486)]   # texto, entra, sai (quadros do original)
 POS={}   # quadro de saida em que cada texto entra e sai
 for i,a,b in TX:POS[i]=(SEQ.index(a),len(SEQ)-1-SEQ[::-1].index(b))
-T=[cv2.imread(f't{i}.png',-1).astype(np.float32) for i in range(9)];Y0=130
+T=[cv2.imread(f't{i}.png',-1).astype(np.float32) for i in range(9)];Y0=184
 M=[np.load(f'm{k}.npz') for k in range(4)];MM={int(n):(d['M'][i],int(d['y0'])) for d in ({k:z[k] for k in z.files} for z in M) for i,n in enumerate(d['I'])}
 yy,xx=np.mgrid[:1920,:1080].astype(np.float32);sv=lambda x:(lambda x:x*x*(3-2*x))(float(np.clip(x,0,1)));env=lambda n,a,b,i=5,o=5:sv((n-a)/i)*sv((b-n)/o)
 def classe(n):q,y=MM[n];m=np.zeros((1920,1080),np.float32);m[y:y+1080]=cv2.resize(q,(1080,1080),interpolation=cv2.INTER_LINEAR)/255.;return np.clip((m-.35)/.3,0,1)

@@ -1,4 +1,4 @@
-# Reel do bocejo (v1)
+# Reel do bocejo (v2: textos na zona segura)
 O vídeo já editado do cliente (Drive) + textos grandes nos trechos sem legenda, som nivelado e efeitos.
 1. `node textos.js <png>`: desenha os textos de `textos.html` (tempos no relógio do vídeo ORIGINAL)
 2. `python3 montar.py <video> <png> mascara-cena7.npz mudo.mp4`: cola os textos, tira a faixa preta, corta 0,6 s do gancho e os 2 quadros pretos do fim

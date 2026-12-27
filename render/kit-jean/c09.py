@@ -5,7 +5,7 @@ DIR='k09';BR_=[(12,14,78,60),(14,16,60,46),(16,20,46,50),(11,13,78,60),(13,15,60
 a,b=('x','v') if INV else ('v','x')
 CENAS=[[dict(det=('a',),y=(0,1019),cor=a,ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64),dict(det=('b',),y=(1021,1920),cor=b,ossos=BR_,ref=165,satmax=.62,nucleo=.55,cara=64)]]
 SEQ=list(range(0,28))+[28]*26+list(range(28,97))+[97]*12+list(range(97,138))
-TX=[(f'[{a}] TRONCO<br>INCLINADO',80,692,420,5,999),(f'[{b}] TRONCO<br>RETO',80,692,1390,12,999)]
+TX=[(f'[{a}] TRONCO<br>INCLINADO',80,682,420,5,999),(f'[{b}] TRONCO<br>RETO',66,622,1370,12,999)]
 def desenha(z,i,n,h):
     k=min(sv((i-16)/8),1-sv((i-58)/8))
     if k>0:

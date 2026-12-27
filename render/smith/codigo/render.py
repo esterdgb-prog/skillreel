@@ -3,12 +3,12 @@ import os,sys,subprocess,cv2,numpy as np;cv2.setNumThreads(1)
 F=np.load('F.npy',mmap_mode='r');N=len(F);VM,VD=(38,30,236),(70,190,25)
 PAUSA={77:14,503:14,570:12,598:16}   # segura o "certo" para dar tempo de ler
 SEQ=[n for n in range(N) for _ in range(1+PAUSA.get(n,0))]
-TX=[(0,2,55,130),(1,57,79,130),(2,84,125,130),(3,127,178,130),(4,184,226,130),(5,228,274,130),(6,285,425,1400),(7,436,477,130),(8,479,505,130),(9,509,540,130),(10,543,574,130),(11,577,601,130),(12,606,720,130)]   # texto, entra, sai, altura
+TX=[(0,2,55,189),(1,57,79,189),(2,84,125,189),(3,127,178,189),(4,184,226,189),(5,228,274,189),(6,285,425,1340),(7,436,477,189),(8,479,505,189),(9,509,540,189),(10,543,574,189),(11,577,601,189),(12,606,720,189)]   # texto, entra, sai, altura
 ESC=[(1,80),(82,180),(182,277),(434,506),(508,602),(604,720)]   # topo escurecido de leve
 POS={i:(SEQ.index(a),len(SEQ)-1-SEQ[::-1].index(b) if b<N else 10**6,y) for i,a,b,y in TX}
 T=[cv2.imread(f't{i}.png',-1).astype(np.float32) for i in range(13)]
 M=[np.load(f'm{k}.npz') for k in range(4)];MM={int(n):(z['M'][i],z['b'].tolist()) for z in [{k:w[k] for k in w.files} for w in M] for i,n in enumerate(z['I']) if (int(n)<603)==(z['b'][2]==1080)}
-yy,xx=np.mgrid[:1920,:1080].astype(np.float32);G=(.5*np.clip(1-np.abs(yy-260)/330,0,1)**.8)[:600,:,None];sv=lambda x:(lambda x:x*x*(3-2*x))(float(np.clip(x,0,1)));env=lambda n,a,b,i=5,o=5:sv((n-a)/i)*sv((b-n)/o);K=lambda k:np.ones((k,k),np.uint8)
+yy,xx=np.mgrid[:1920,:1080].astype(np.float32);G=(.5*np.clip(1-np.abs(yy-300)/300,0,1)**.8)[:600,:,None];sv=lambda x:(lambda x:x*x*(3-2*x))(float(np.clip(x,0,1)));env=lambda n,a,b,i=5,o=5:sv((n-a)/i)*sv((b-n)/o);K=lambda k:np.ones((k,k),np.uint8)
 def classe(n):q,(x,y,s)=MM[n];m=np.zeros((3,1920,1080),np.float32);[m.__setitem__((j,slice(y,y+s),slice(x,x+s)),cv2.resize(q[j],(s,s))/255.) for j in range(3)];return m
 def pinta(f,m,cor,forca,ref):
     m=np.clip(cv2.ximgproc.guidedFilter(f,m.astype(np.float32),6,60),0,1);y,x=np.nonzero(m>.01)
