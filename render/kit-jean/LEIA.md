@@ -8,7 +8,7 @@ Um motor só para os vídeos da fila. Cada vídeo tem um `cNN.py` (cenas, textos
 4. `montar.sh <cfg> <dir>`: 4 partes em paralelo e junção em `<dir>/final.mp4`.
 5. Vídeos com fala: `corta.py <bruto> <saida> ini-fim ini-fim ...` antes do passo 1.
 
-c03 bíceps · c06 leg press · c07 remada unilateral · c09 tríceps francês (`INV=1` troca certo/errado) · c10 tríceps corda · c02 sumô com halter · c04 e c05 Jean com a aluna (com fala) · c08 supino inclinado
+c03 bíceps (c03j = com as articulações amarelas; `SUAVE` é a opacidade) · c06 leg press · c07 remada unilateral · c09 tríceps francês (`INV=1` troca certo/errado) · c10 tríceps corda · c02 sumô com halter · c04 e c05 Jean com a aluna (com fala) · c08 supino inclinado
 
 - `mancha.py <dir>` acha quadros-chave com mancha de cor (um a cada 4 s em alguns brutos); `limpar.py <dir> q q` corrige. Rodar antes de renderizar.
 - `falado.py`: pintura da legging azul por cor (sem segmentação) e linha do tronco. `voz.sh <dir>` gera `voz.wav` em −14 LUFS, que o `montar.sh` junta sozinho.
